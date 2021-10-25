@@ -1,14 +1,50 @@
 # Ejercicio 1
 1. Escribe un programa que almacene, en tiempo de compilación, las siguientes tres cadenas en el segmento de datos: "Cadena 1", "Cadena 2" y "Cadena 3" 
+```assembly
+# -- Escribe un programa que almacene, en tiempo de compilación, las siguientes tres cadenas en el segmento de datos: 
+#-- "Cadena 1", "Cadena 2" y "Cadena 3"
+
+	.data 
+	.string "Cadena 1"
+	.string "Cadena 2"
+	.string "Cadena 3"
+```
+
 1. ¿Cual es el contenido de la segunda palabra del segmento de datos, en ASCII?
+Hexadecimal --> 0x312616e
+ASCII --> 1 an
 1. ¿Cuántos bytes del segmento de datos se están usando?
+27, bytes, contando los /0
 1. Completa la siguiente tabla, poniendo en la izquierda las direcciones y en la derecha los caracteres almacenados en cada dirección. Debe tener tantas filas como bytes almacenados en el segmento de datos
 
 |   Dirección | Carácter |
-| ----------- |----------|
-| ----------- |----------| 
-| ----------- |----------|
-| ----------- |----------|
+| 0x10010000 |'C'|
+| 0x10010001 |'a'| 
+| 0x10010002 |'d'|
+| 0x10010003 |'e'|
+| 0x10010004 |'n'|
+| 0x10010005 |'a'|
+| 0x10010006 |' '|
+| 0x10010007 |'1'|
+| 0x10010008 |'\0'|
+| 0x10010009 |'C'|
+| 0x1001000A |'a'| 
+| 0x1001000B |'d'|
+| 0x1001000C |'e'|
+| 0x1001000D |'n'|
+| 0x1001000E |'a'|
+| 0x1001000F |' '|
+| 0x10010010 |'2'|
+| 0x10010011 |'\0'|
+| 0x10010012 |'C'|
+| 0x10010013 |'a'| 
+| 0x10010014 |'d'|
+| 0x10010015 |'e'|
+| 0x10010016 |'n'|
+| 0x10010017 |'a'|
+| 0x10010018 |' '|
+| 0x10010019 |'3'|
+| 0x1001001A |'\0'|
 
 # Ejercicio 2
 Escribe un programa que defina las dos cadenas siguientes: "Hola\n" y "Adios\n" en tiempo de compilación, y que las imprima por la consola, de manera independiente (primero una cadena y luego la otra)
