@@ -1,8 +1,14 @@
 # Ejercicio 1
-Escribe un programa que almacene, en tiempo de compilación, las siguientes tres cadenas en el segmento de datos: "Cadena 1", "Cadena 2" y "Cadena 3" 
-* ¿Cual es el contenido de la segunda palabra del segmento de datos, en ASCII?
-* ¿Cuántos bytes del segmento de datos se están usando?
-* Completa la siguiente tabla, poniendo en la izquierda las direcciones y en la derecha los caracteres almacenados en cada dirección. Debe tener tantas filas como bytes almacenados en el segmento de datos
+1. Escribe un programa que almacene, en tiempo de compilación, las siguientes tres cadenas en el segmento de datos: "Cadena 1", "Cadena 2" y "Cadena 3" 
+1. ¿Cual es el contenido de la segunda palabra del segmento de datos, en ASCII?
+1. ¿Cuántos bytes del segmento de datos se están usando?
+1. Completa la siguiente tabla, poniendo en la izquierda las direcciones y en la derecha los caracteres almacenados en cada dirección. Debe tener tantas filas como bytes almacenados en el segmento de datos
+
+|   Dirección | Carácter |
+| ----------- |----------|
+| ----------- |----------| 
+| ----------- |----------|
+| ----------- |----------|
 
 # Ejercicio 2
 Escribe un programa que defina las dos cadenas siguientes: "Hola\n" y "Adios\n" en tiempo de compilación, y que las imprima por la consola, de manera independiente (primero una cadena y luego la otra)
