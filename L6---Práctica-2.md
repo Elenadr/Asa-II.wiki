@@ -18,6 +18,7 @@ ASCII --> 1 an
 1. Completa la siguiente tabla, poniendo en la izquierda las direcciones y en la derecha los caracteres almacenados en cada dirección. Debe tener tantas filas como bytes almacenados en el segmento de datos
 
 |   Dirección | Carácter |
+| ----------- | ---------|
 | 0x10010000 |'C'|
 | 0x10010001 |'a'| 
 | 0x10010002 |'d'|
@@ -89,6 +90,71 @@ En esta animación se muestra un ejemplo de funcionamiento del programa pedido
 
 ![](https://raw.githubusercontent.com/myTeachingURJC/2019-20-LAB-AO/master/wiki/L06/Ejercicios-01.gif)
 
+```assembly
+#-- Escribe un programa que realice la suma de dos números enteros que se piden al usuario. 
+#-- El programa imprimirá el mensaje correspondiente en cada momento, informando al usuario de lo que debe hacer: 
+#-- "Introduce primer numero", "Introduce el segundo numero", y "La suma es: "
+
+
+	#-- Codigo de los servicios del Sistema Operativo
+	.include "servicios.asm"
+
+	.data
+	
+	#-- Reserva de espacio para una cadena
+cad1:	.string "Introduce primer numero"
+cad2: 	.string "Introduce el segundo numero"
+cad3:	.string "La suma es: "
+
+	
+	.text
+	
+	#------ Imprimir mensaje para pedir el primer numero
+	
+	#-- Situar en a0 la direccion de la cadena
+	la a0, cad1
+	
+	#-- Imprimir la cadena
+	li a7, PRINT_STRING
+	ecall 
+	#-- Leer numero
+	li a7, READ_INT
+	ecall
+	# -- Mover el numeor a regstro t1 para guardarlo
+	mv t1, a0
+	
+	#------ Imprimir mensaje para pedir el segundo numero
+	#-- Imprimir la cadena
+	la a0, cad2
+	li a7, PRINT_STRING
+	ecall 
+	li a7, READ_INT
+	ecall
+	# -- Mover el numeor a regstro t2 para guardarlo
+	mv t2, a0
+	
+	#-- Hacer la suma en un nuevo registro t3
+	#-- Calcular la suma en t3
+	add t3, t1, t2
+	
+	#--- Imprimir resultado
+	la a0, cad3
+	li a7, PRINT_STRING
+	ecall
+	#-- Sacar por pantalla el esultado
+	li a7, PRINT_INT
+	mv a0, t3
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall 
+```
+
+Ejemplo de ejecucion:
+![](https://raw.githubusercontent.com/Elenadr/Asa-II/main/L6/Captura%20de%20pantalla%202021-10-25%20a%20las%2012.52.41.png)
+
+
 # Ejercicio 4
 1. Escribe un programa que saque un mensaje pidiendo al usuario que entre un texto: "Introduce un texto: ", el usuario lo introduce y se almacena en una cadena en memoria. A continuación se escribe el mensaje "Esto es lo que has escrito: ". En la siguiente línea debe aparecer el texto introducido por el usuario
 
@@ -99,7 +165,59 @@ En esta animación se muestra un ejemplo:
 
 Reserva en memoria 1024 bytes para el almacenamiento de esta cadena, definida en tiempo de ejecución
 
+```assembly
+#--  Escribe un programa que saque un mensaje pidiendo al usuario que entre un texto: 
+#-- "Introduce un texto: ", el usuario lo introduce y se almacena en una cadena en memoria. 
+#--A continuación se escribe el mensaje "Esto es lo que has escrito: ". 
+#-- En la siguiente línea debe aparecer el texto introducido por el usuario
+
+
+	#-- Codigo de los servicios del Sistema Operativo
+	.include "servicios.asm"
+	#-- Tamaño máximo del texto
+	
+	.data
+	
+	#-- Reserva de espacio para una cadena
+cad1:	.string "Introduce un texto: "
+cad2: 	.string "Esto es lo que has escrito: "
+
+text:	.space MAX
+	.text
+	
+	#------ Imprimir mensaje para pedir el primer numero
+	#-- Situar en a0 la direccion de la cadena
+	la a0, cad1
+	
+	#-- Imprimir la cadena
+	li a7, PRINT_STRING
+	ecall 
+	#-- Leer numero
+	#-- Longitud máxima de la cadena
+	li a1, MAX
+	li a7, READ_STRING
+	ecall
+	# -- Mover el STRING a regstro t1 para guardarlo
+	mv t1, a0
+		
+	#--- Imprimir resultado
+	la a0, cad2
+	li a7, PRINT_STRING
+	ecall
+	#-- Sacar por pantalla el esultado
+	li a7, PRINT_STRING
+	mv a0, t1
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall 
+```
+Ejemplo:
+![](https://raw.githubusercontent.com/Elenadr/Asa-II/main/L6/Captura%20de%20pantalla%202021-10-25%20a%20las%2013.01.04.png)
 2. Una vez que te funcione, pruébalo con la siguiente cadena: "Busca el caracter X" (introdúcelo sin las comillas). ¿En qué dirección está almacenado el carácter X?
+0x10010045. 
+
 
 # Ejercicio 5
 Analiza el siguiente programa y responde a las preguntas. El código lo ha hecho una persona que no ha puesto ningún comentario, por lo que no está claro cuál es el propósito del código
