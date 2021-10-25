@@ -23,4 +23,25 @@ En esta animación se muestra un ejemplo:
 
 
 Reserva en memoria 1024 bytes para el almacenamiento de esta cadena, definida en tiempo de ejecución
+
 2. Una vez que te funcione, pruébalo con la siguiente cadena: "Busca el caracter X" (introdúcelo sin las comillas). ¿En qué dirección está almacenado el carácter X?
+
+# Ejercicio 5
+Analiza el siguiente programa y responde a las preguntas. El código lo ha hecho una persona que no ha puesto ningún comentario, por lo que no está claro cuál es el propósito del código
+```assembly
+	.data
+	
+	.string "1234"
+v1:	.byte 0xAA
+	.byte 0xBB
+	.byte 0xCC
+	.byte 0xDD
+	
+	.text
+	
+	la t0, v1
+	lw t1, 0(t0)
+	
+	li a7,10
+	ecall
+```
