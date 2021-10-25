@@ -45,3 +45,18 @@ v1:	.byte 0xAA
 	li a7,10
 	ecall
 ```
+1. ¿Cual es el tamaño total en bytes de los datos almacenados en el segmento de datos?
+1. ¿Cuántas palabras del segmento de datos se están usando?
+1. ¿Cuales son los bytes almacenados?
+1. Ejecuta el programa. ¿Qué ocurre?
+1. Soluciona el error, pero sólo modificando el segmento de datos
+1. A partir del código original, soluciona el error pero sólo modificando el segmento de código
+
+# Ejercicio 6
+Escribe un programa en el que se defina la cadena "Hola\n" en tiempo de compilación. El programa la imprimirá en la consola. A continuación accederá a memoria y cambiará el carácter 'a' por una 'i', e imprimirá la nueva cadena. Al ejecutar el programa, en la consola deberá aparecer lo siguiente:
+```
+Hola
+Holi
+```
+
+
