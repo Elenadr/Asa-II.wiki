@@ -48,6 +48,39 @@ ASCII --> 1 an
 
 # Ejercicio 2
 Escribe un programa que defina las dos cadenas siguientes: "Hola\n" y "Adios\n" en tiempo de compilación, y que las imprima por la consola, de manera independiente (primero una cadena y luego la otra)
+```assembly
+#-- Escribe un programa que defina las dos cadenas siguientes: "Hola\n" y "Adios\n" en tiempo de compilación, 
+#-- y que las imprima por la consola, de manera independiente (primero una cadena y luego la otra)
+
+	#-- Codigo de los servicios del Sistema Operativo
+	.include "servicios.asm"
+	.data
+	
+	#-- Definimos las cadenas en
+	#-- tiempo de compilacion
+cad1: 	.string "Hola\n"
+cad2:	.string "Adios\n"
+	
+	
+	.text
+	
+	#------ Imprimir la primera cadena
+	
+	#-- Situar en a0 la direccion de la cadena
+	la a0, cad1
+	
+	#-- Imprimir la primera cadena
+	li a7, PRINT_STRING
+	ecall 
+	#-- Imprimir la segunda cadena
+	la a0, cad2
+	li a7, PRINT_STRING
+	ecall 
+	#-- Terminar
+	li a7, EXIT
+	ecall
+```
+
 
 # Ejercicio 3
 Escribe un programa que realice la suma de dos números enteros que se piden al usuario. El programa imprimirá el mensaje correspondiente en cada momento, informando al usuario de lo que debe hacer: "Introduce primer numero", "Introduce el segundo numero", y "La suma es: "
