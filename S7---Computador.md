@@ -1,3 +1,16 @@
+# Actividades para practicar
+* Actividad 1: Escribe un programa para el NanoRisc-v que implemente la operación de alto nivel f = a + 1. El valor inicial que tiene a es de 170. Recuerda que NO hay sistema operativo, por lo que no uses la instrucción ecall. Así que, de momento, no uses nada para terminar
+a=170
+l = [t0, a0]
+add = t1, t0, 1
+* Actividad 2: Escribe un programa para el NanoRISC-V que lea una variable (de 64 bits) de la posición de memoria 0x100 y la guarde en el registro x1. Como estamos a bajo nivel y las direcciones las queremos controlar nosotros, NO uses etiquetas, sino direcciones directamente
+leer la variable que esta en la posicion de memoria 100 en hexadecimal y guardarlo ne x1.
+x1=numo[ox100]
+li = x2, 0x100
+ld x1, 0(x2)
+* Actividad 3: Escribe un programa para el NanoRISC-V que almacene el valor 0xCAFE en la posición de memoria 0x108. No utilices etiquetas, sino direcciones directamente
+
+
 Ejercicios
 
 Ejerccios para practicar y asimilar los conceptos más importantes
