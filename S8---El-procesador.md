@@ -1,7 +1,7 @@
 Ejercicios
 
 Ejerccios para practicar y asimilar los conceptos más importantes
-Ejercicio 1
+# Ejercicio 1
 
 En la memoria de instrucciones de un NanoRisc-v monociclo se tiene el siguiente contenido:
 Direccion 	Instrucción
@@ -25,7 +25,7 @@ Se pide:
     b) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado a
     c) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado b
 
-Ejercicio 2
+# Ejercicio 2
 
 En un procesador NanoRisc-V monociclo se ha completado la ejecución de una instrucción y se va a proceder a ejecutar la siguiente: addi x5, x0, 20. La unidad de control genera las µ-órdenes a partir de estas tablas:
 Opcode 	Inst 	AluSrc 	MemtoReg 	Branch 	RegWrite 	MemWrite 	AluOp
@@ -56,32 +56,32 @@ Se pide
 
     b) Calcular el retardo total de la instrucción
 
-Ejercicio 3
+# Ejercicio 3
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 a) add x5, x5, x6
 b) sub x7, x7, x8
 c) and x9, x10, x11
-Ejercicio 4
+# Ejercicio 4
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 a) ld x1, 0x100(x2)
 b) ld x3, 0(x0)
-Ejercicio 5
+# Ejercicio 5
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 a) sd x1, 0x100(x2)
 b) sd x3, 0(x0)
-Ejercicio 6
+# Ejercicio 6
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 a) beq x5, x6, 4
 b) beq x0, x0, 0
-Ejercicio 7
+# Ejercicio 7
 
 Con los datos del ejercicio 2 y los cálculos realizados en los ejercicios 2, 3, 4, 5 y 6
 
@@ -98,7 +98,7 @@ beq x5, x6, 4
 
     b) ¿Cual es la frecuencia máxima de funcionamiento?
 
-Ejercicio 8
+# Ejercicio 8
 
 En un NanoRisc-V monociclo se tienen los siguientes retardos para los componentes de la ruta de datos:
 Componente 	Retardo
@@ -118,7 +118,7 @@ Se pide
 
 a) ¿Cuál es la frecuencia máxima de funcionamiento del procesador?
 b) ¿Qué mejora de rendimiento se obtiene si le pedimos al ingeniero hardware que reduzca el retardo de la operación de suma de 120ps a 80ps?
-Ejercicio 9
+# Ejercicio 9
 
 En un procesador NanoRisc-V monociclo se tienen los siguientes retardos en sus componentes de la ruta de datos
 Componente 	Retardo
