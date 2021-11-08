@@ -1,81 +1,101 @@
 Escribe muchos programas. Pruébalos. Modifícalos. Piensa en todos los casos posibles. Piensa qué ocurriría si.... Es la única manera de dominar la programación. Lo más importante, la clave de todo, es aprender a pensar. Es aprender a resolver problemas nuevos
-Ejercicio 1
+# Ejercicio 1
 
 Escribe un programa que pida al usuario dos números enteros e imprima el mensaje "IGUALES" si son iguales y "DIFERENTES" si son distintos. Utiliza la instrucción beq para hacer la comparación. En esta animación se muestra cómo debe funcionar:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej01-1.gif)
-Ejercicio 2
+# Ejercicio 2
 
 Modificar el programa anterior para que funcione exactamente igual, pero usando la instrucción bne en vez de beq
-Ejercicio 3
+# Ejercicio 3
 
 La operación de comparación de registros (beq) es muy útil para comprobar si un carácter es uno u otro. En este ejericicio la utilizaremos para comprobar si el carácter introducido por el usuario es el '1' ó el '2', y realizar un operacion diferente según su valor
 
 Escribe un programa que presente el siguiente menú, con dos opciones:
-
+```
 Menu de opciones
 ================
 1. Incrementar contador
 2.Exit
 
 Opcion? :
+```
+
 
 Cuando el usuario introduce el carácter '1', se incrementará un contador y se imprimirá su valor en la consola. Estará inicializado a 0, por lo que la primera vez que se ejecute esta opción aparecerá:
-
+```
 Contador: 1
-
+```
 y se volverá a imprimir el menú. La segunda vez que se introduzca esta opción, obtendremos esto:
-
+```
 Contador: 2
-
+```
 y así sucesivamente. Después de incrementar el contador e imprimirlo en la consola, se volverá a sacar el menú
 
 Si el usuario introduce el carácter '2', el programa terminará, imprimiendo la siguiente cadena:
-
+```
 EXIT: Terminando el programa
-
+```
 Si se introduce una opción no conocida, se mostrará el sigueinte mensaje de error, y se volverá a mostrar el menú de opciones:
-
+```
 ERROR: Opcion invalida
-
+```
 En esta animación se muestra el programa en funcionamiento. En este ejemplo se solicita tres veces la opción 1, por lo que el contador se incrementará hasta 3, luego se introduce una opción incorrecta, y por último se termina, con la opción 2
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej03-1.gif)
-Ejercicio 4
+# Ejercicio 4
 
 Escribe un programa que pida al usuario que introduzca un número entero (n), se impriman en pantalla los números de 1 hasta n, separados por una el carácter ','y termine. En esta animación se muestra un ejemplo de funcionamiento del programa. Se ejecuta dos veces. En la primera se introduce n=5, y e la segunda n=10:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej04-1.gif)
-Ejercicio 5
+# Ejercicio 5
 
 Escribe un programa que pida al usuario que introduzca una cadena, que calcule su longitud, la imprima en la consola y termine. El tamaño máximo de la cadena será de 1024 bytes. Ten en cuenta que el servicio READ_STRING introduce el carácter '\n' al final de la cadena. Usa este carácter para encontrar el final
 
 En esta animación se muestra el programa en funcionamiento:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej05-1.gif)
-Ejercicio 6
+# Ejercicio 6
 
 Escribe un programa que pida al usuario dos números enteros (n1 y n2) y te indique en la pantalla cuál es la relación entre ellos, imprimiendo alguna de estas cadenas: "n1 < n2", "n1 == n2" o "n1 > n2"
 
 En esta animación lo puedes ver en funcionamiento
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej06-1.gif)
-Ejercicio 7
+# Ejercicio 7
 
 Escribe un programa que pida números enteros al usuario, los sume, imprima el total y termine. El número 0 se utiliza como terminador: al introducirse, el programa deja de pedir números y muestra el resultado de la suma
 
 En esta animación se muestra un ejemplo de funcionamiento
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej07-1.gif)
-Ejercicio 8
+# Ejercicio 8
 
 Escribe un programa para calcular todos los términos de la serie de fibonacci hasta el N, donde N es una constante con el valor 10. Los dos primeros términos 0 y 1, se imprimen directamente (como la cadena "0,1,") y el resto los calcula el programa
 
 Para un valor de la constante N = 10, la salida del programa es:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej08-1.png)
-Ejercicio 9
+# Ejercicio 9
 
 Escribe un programa que pida al usuario una cadena (de tamaño máximo 1024 bytes) y cuente la cantidad de caracteres 'a' que hay en ella. Ese resultado lo debe mostrar en la consola
 
 Este es una aminación con el funcionamiento del programa:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej09-1.gif)
-Ejercicio 10
+# Ejercicio 10
 
 Alguien ha escrito un programa en el simulador RARs, que al ensamblarlo produce este segmento de código:
+
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej10-1.png)
     La primera instrucción es un salto. ¿A qué dirección se realiza este salto?
     ¿Cuál es, por tanto, la instrucción que se ejecuta tras el jal?
