@@ -20,9 +20,48 @@ Tras la ejecución de una instrucción, el estado del procesador es:
 * Resto de registros a 0
 
 Se pide:
-* a) Calcula el estado del procesador al llegar el siguiente franco de subida del reloj
-* b) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado a
-* c) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado b
+###  a) Calcula el estado del procesador al llegar el siguiente franco de subida del reloj
+
+
+Cuando termina el ciclo, cuando llegue el siguiente flanco, ¿Qué estado va a tener el procesador?
+En el ciclo n+1, el estado será:
+* PC = 0x108
+* x5 = 21
+* x6 = 1
+* Resto de registros a 0
+
+
+Vamos a mirar la información que nos dan. Miramos en la tabla la instrucción de la dirección 0x104, El estado va a ser add x5, x5, x6
+x5=x5+x6
+x5=20+1
+x5 = 21
+PC = PC + 4 //Por defecto siempre suma 4
+### b) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado a
+
+
+Ahora calculamos el siguiente. Miramos la tabla de la instruccion en la direccio 0x108
+En el ciclo n+2:
+* PC = 0x10C
+* x5 = 21
+* x6 = 1
+
+* Resto de registros a 0
+
+
+Ahora tenemos beq x5,x7,4 (este 4 son medias palabras)
+Hay dos casos posiblesporque es condicional, si se cumple o si no se cumple la condición. 
+En este caso no se cumple, luego pc = pc +4, y el resto de registros no se modifican.
+
+Si se cumpliera la condición, se sumaria pc = pc +8
+### c) Calcula el estado del procesador al llegar otro flanco de subida de reloj tras el del apartado b
+
+
+La intruccion del ciclo n + 3 es beq x0, x0, 0. Si son igyales, a pc le sumamos cero
+el estado siguiente será
+Pc=pc+0
+* PC = 0x10C
+* x5 = 21
+* x6 = 1
 
 # Ejercicio 2
 
