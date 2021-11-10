@@ -95,6 +95,15 @@ Los retardos introducidos por los componentes de la ruta de datos del procesador
 
 Se pide
 ### a) Calcular el retardo de cada una de las fases: Fetch, decodificación, ejecución, lectura de memoria y escritura de resultados (write-back)
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|
+|--|--|--|--|--|--|
+|addi x6,x0,x20	|400ps|200ps 	|120ps 	|0 (no se hace lectura a memoria)| 100ps|
+|01 	|xxxxxxx 	|xxx 	|resta 	|0110|00|
+|10 	|0000000 	|000 	|Suma 	|0010|00|
+|10 	|0100000 	|000 	|Resta 	|0110|00|
+|10 	|0000000 	|111 	|And 	|0000|00|
+|10 	|0000000 	|110 	|Or 	|0001|00|
+Conocer las distintas fases de la ejecución. 
 ### b) Calcular el retardo total de la instrucción
 
 # Ejercicio 3
