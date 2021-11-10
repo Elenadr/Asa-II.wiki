@@ -122,13 +122,13 @@ En decod son 200ps porque son 200ps de registro 1 y 200 segundos de r2
 
 |Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
 |--|--|--|--|--|--|--|
-|add x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+|sub x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
 
 ### c) and x9, x10, x11
 
 |Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
 |--|--|--|--|--|--|--|
-|add x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+|and x9,x10,x11| 400ps| 200 ps|120ps |0 | 0| 720 ps|
 
 
 
