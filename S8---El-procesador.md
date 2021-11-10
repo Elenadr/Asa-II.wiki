@@ -95,24 +95,43 @@ Los retardos introducidos por los componentes de la ruta de datos del procesador
 
 Se pide
 ### a) Calcular el retardo de cada una de las fases: Fetch, decodificación, ejecución, lectura de memoria y escritura de resultados (write-back)
-|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|
-|--|--|--|--|--|--|
-|addi x6,x0,x20	|400ps|200ps 	|120ps 	|0 (no se hace lectura a memoria)| 100ps|
-|01 	|xxxxxxx 	|xxx 	|resta 	|0110|00|
-|10 	|0000000 	|000 	|Suma 	|0010|00|
-|10 	|0100000 	|000 	|Resta 	|0110|00|
-|10 	|0000000 	|111 	|And 	|0000|00|
-|10 	|0000000 	|110 	|Or 	|0001|00|
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|addi x6,x0,x20	|400ps|200ps 	|120ps 	|0 (no se hace lectura a memoria)| 0| 720 ps|
+
+
+
 Conocer las distintas fases de la ejecución. 
 ### b) Calcular el retardo total de la instrucción
 
+
+720 ps
 # Ejercicio 3
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 ### a) add x5, x5, x6
+
+|Instrucción| 	Fetch| 	Decodif	|Ejecución |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|add x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+
+
+En decod son 200ps porque son 200ps de registro 1 y 200 segundos de r2
 ### b) sub x7, x7, x8
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|add x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+
 ### c) and x9, x10, x11
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|add x5,x5,x6| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+
+
+
 # Ejercicio 4
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
