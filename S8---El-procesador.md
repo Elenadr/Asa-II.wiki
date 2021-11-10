@@ -194,7 +194,11 @@ Se pide:
 |beq x5, x6, 4 	|820ps|
 
 ### b) ¿Cual es la frecuencia máxima de funcionamiento?
-
+Su frecuencia tiene que ser la del caso por para que funcione sirmpre. La instrucción crítica es la de load. 1070ps.
+el ciclo de fetch, la memoria de instrucciones
+Decod el tiempo banco de registros
+La ejecucion, depende del tiempo d ela alu
+Solo en caso de instrucciones de salto, tiempo del sumador.
 # Ejercicio 8
 
 En un NanoRisc-V monociclo se tienen los siguientes retardos para los componentes de la ruta de datos:
@@ -209,14 +213,31 @@ La ALU tiene diferentes retardos según la operación realizada:
 |Operación ALU |	Retardo|
 |--|--|
 |suma 	|120ps|
-|Resta |	150ps|
+|Resta  |150ps|
 |AND 	|80ps|
 |OR 	|70ps|
 
 Se pide
 
 ### a) ¿Cuál es la frecuencia máxima de funcionamiento del procesador?
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|ld x1,0x100| 400ps| 200 ps|150ps |350ps | 0| 1100 ps|
+Diseñas para el caso peor, es decir en ejecucion la el tiempo de la resta.
+La inversa, es la frecuencia másima F= 1/1100ps
+
+
+### b) ld x3, 0(x0)
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|load | 400ps| 200 ps|150ps |350ps | 0| 1100 ps|
+Diseñas para el caso peor, es decir en ejecucion la el tiempo de la resta.
+
 ### b) ¿Qué mejora de rendimiento se obtiene si le pedimos al ingeniero hardware que reduzca el retardo de la operación de suma de 120ps a 80ps?
+Nada, no mejora. Hay que reducir la de resta.
+
 # Ejercicio 9
 
 En un procesador NanoRisc-V monociclo se tienen los siguientes retardos en sus componentes de la ruta de datos
