@@ -137,19 +137,47 @@ En decod son 200ps porque son 200ps de registro 1 y 200 segundos de r2
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 ### a) ld x1, 0x100(x2)
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|ld x1,0x100| 400ps| 200 ps|120ps |350ps | 0| 1070 ps|
 ### b) ld x3, 0(x0)
+
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|ld x1,0(x0)| 400ps| 200 ps|120ps |350ps | 0| 1070 ps|
+
+
 # Ejercicio 5
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
 ### a) sd x1, 0x100(x2)
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|sd x1,0x100(x2)| 400ps| 200 ps|120ps |0 | 0| 720 ps|
+
 ### b) sd x3, 0(x0)
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|sd x3,0(x0)| 400ps| 200 ps|120ps |0 | 0| 720 ps|
 # Ejercicio 6
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
+El branch es especial porqye se ne pone branch a 1. Luego hay que tener en cuenta ese retardo. 
 ### a) beq x5, x6, 4
+
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|beq x5, x6, 4| 400ps| 200 ps|120ps |0 | 100ps| 820 ps|
+
 ### b) beq x0, x0, 0
+|Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
+|--|--|--|--|--|--|--|
+|beq x0, x0, 0| 400ps| 200 ps|120ps |0 | 0| 820 ps|
+
 # Ejercicio 7
 
 Con los datos del ejercicio 2 y los cálculos realizados en los ejercicios 2, 3, 4, 5 y 6
@@ -159,11 +187,12 @@ Se pide:
 
 |Instrucción 	|Tiempo de ejecución|
 |--|--|
-|addi x5, x0, 20| 	|
-|add x5, x5, x6 	||
-|ld x1, 0x100(x2)|| 	
-|sd x1, 0x100(x2) 	||
-|beq x5, x6, 4 	||
+|addi x5, x0, 20| 720ps|
+|add x5, x5, x6 	|720ps|
+|ld x1, 0x100(x2)|1070ps| 	
+|sd x1, 0x100(x2) 	|720ps|
+|beq x5, x6, 4 	|820ps|
+
 ### b) ¿Cual es la frecuencia máxima de funcionamiento?
 
 # Ejercicio 8
