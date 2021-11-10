@@ -13,7 +13,7 @@
 * [L4-P2 - E/S Mapeada](https://github.com/Elenadr/Asa-II/wiki/L4---Pr%C3%A1ctica-2)
 * [L5-P2 - Ints.Ecall](https://github.com/Elenadr/Asa-II/wiki/L5---Pr%C3%A1ctica-2)
 * [L6-P2 - Cadenas](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
-* [L7-P3 - Bucles y saltos]()
+* [L7-P3 - Bucles y saltos](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3)
 * [L8-P3 - Cadenas II]()
 * [L9-P4 - Subrut. Nivel 1]()
 * [L10-P4 - La Pila]()
