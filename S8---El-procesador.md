@@ -210,6 +210,7 @@ En un NanoRisc-V monociclo se tienen los siguientes retardos para los componente
 |Banco de registros |	200ps|
 
 La ALU tiene diferentes retardos según la operación realizada:
+
 |Operación ALU |	Retardo|
 |--|--|
 |suma 	|120ps|
@@ -224,6 +225,8 @@ Se pide
 |Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
 |--|--|--|--|--|--|--|
 |ld x1,0x100| 400ps| 200 ps|150ps |350ps | 0| 1100 ps|
+
+
 Diseñas para el caso peor, es decir en ejecucion la el tiempo de la resta.
 La inversa, es la frecuencia másima F= 1/1100ps
 
@@ -233,6 +236,8 @@ La inversa, es la frecuencia másima F= 1/1100ps
 |Instrucción| 	Fetch| 	Decodif	|Eleccion |Lectura memoria| WB|Total|
 |--|--|--|--|--|--|--|
 |load | 400ps| 200 ps|150ps |350ps | 0| 1100 ps|
+
+
 Diseñas para el caso peor, es decir en ejecucion la el tiempo de la resta.
 
 ### b) ¿Qué mejora de rendimiento se obtiene si le pedimos al ingeniero hardware que reduzca el retardo de la operación de suma de 120ps a 80ps?
