@@ -94,40 +94,40 @@ Los retardos introducidos por los componentes de la ruta de datos del procesador
 |Banco de registros| 	200ps|
 
 Se pide
-* a) Calcular el retardo de cada una de las fases: Fetch, decodificación, ejecución, lectura de memoria y escritura de resultados (write-back)
-* b) Calcular el retardo total de la instrucción
+### a) Calcular el retardo de cada una de las fases: Fetch, decodificación, ejecución, lectura de memoria y escritura de resultados (write-back)
+### b) Calcular el retardo total de la instrucción
 
 # Ejercicio 3
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
-* a) add x5, x5, x6
-* b) sub x7, x7, x8
-* c) and x9, x10, x11
+### a) add x5, x5, x6
+### b) sub x7, x7, x8
+### c) and x9, x10, x11
 # Ejercicio 4
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
-* a) ld x1, 0x100(x2)
-* b) ld x3, 0(x0)
+### a) ld x1, 0x100(x2)
+### b) ld x3, 0(x0)
 # Ejercicio 5
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
-* a) sd x1, 0x100(x2)
-* b) sd x3, 0(x0)
+### a) sd x1, 0x100(x2)
+### b) sd x3, 0(x0)
 # Ejercicio 6
 
 Repetir el ejercicio 2, con los mismos datos, pero para las instrucciones:
 
-* a) beq x5, x6, 4
-* b) beq x0, x0, 0
+### a) beq x5, x6, 4
+### b) beq x0, x0, 0
 # Ejercicio 7
 
 Con los datos del ejercicio 2 y los cálculos realizados en los ejercicios 2, 3, 4, 5 y 6
 
 Se pide:
-* a) Completar la siguiente tabla
+### a) Completar la siguiente tabla
 
 |Instrucción 	|Tiempo de ejecución|
 |--|--|
@@ -136,7 +136,7 @@ Se pide:
 |ld x1, 0x100(x2)|| 	
 |sd x1, 0x100(x2) 	||
 |beq x5, x6, 4 	||
-* b) ¿Cual es la frecuencia máxima de funcionamiento?
+### b) ¿Cual es la frecuencia máxima de funcionamiento?
 
 # Ejercicio 8
 
@@ -158,8 +158,8 @@ La ALU tiene diferentes retardos según la operación realizada:
 
 Se pide
 
-* a) ¿Cuál es la frecuencia máxima de funcionamiento del procesador?
-* b) ¿Qué mejora de rendimiento se obtiene si le pedimos al ingeniero hardware que reduzca el retardo de la operación de suma de 120ps a 80ps?
+### a) ¿Cuál es la frecuencia máxima de funcionamiento del procesador?
+### b) ¿Qué mejora de rendimiento se obtiene si le pedimos al ingeniero hardware que reduzca el retardo de la operación de suma de 120ps a 80ps?
 # Ejercicio 9
 
 En un procesador NanoRisc-V monociclo se tienen los siguientes retardos en sus componentes de la ruta de datos
@@ -173,5 +173,5 @@ En un procesador NanoRisc-V monociclo se tienen los siguientes retardos en sus c
 
 Se pide
 
-* a) Calcular la frecuencia máxima de funcionamiento
-* b) Si ahora tenemos en cuenta los retrasos introducidos por los multiplexores, que son de 5ps y de la escritura del contador de programa (PC) que tarda 20ps... ¿Cuál es la frecuencia máxima de funcionamiento ahora?
+### a) Calcular la frecuencia máxima de funcionamiento
+### b) Si ahora tenemos en cuenta los retrasos introducidos por los multiplexores, que son de 5ps y de la escritura del contador de programa (PC) que tarda 20ps... ¿Cuál es la frecuencia máxima de funcionamiento ahora?
