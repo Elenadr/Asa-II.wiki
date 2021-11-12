@@ -20,3 +20,4 @@
 * [L11-P4 - Recursividad]()
 * [L12-P5 - Heap. Listas]()
 ## Ejercicios examen
+* [Examen I](https://github.com/Elenadr/Asa-II/wiki/Examen)
