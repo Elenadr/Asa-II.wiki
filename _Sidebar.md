@@ -1,4 +1,6 @@
 # [Home](https://github.com/Elenadr/Asa-II/wiki)
+## Cosas para recordar
+* [Resumen primer parcial](https://github.com/Elenadr/Asa-II/wiki/Resumen)
 ## Sesiones teoría
 * [S3 - Rendimiento](https://github.com/Elenadr/Asa-II/wiki/S3:-Computadores-y-Rendimiento)
 * [S4 - CISC-RISC](https://github.com/Elenadr/Asa-II/wiki/S4:-ISA.-Repertorios-CISC-y-RISC)
