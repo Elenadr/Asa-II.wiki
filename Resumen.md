@@ -15,3 +15,4 @@ El RISC-V es de 32 bits. Eso significa que podemos acceder hasta 2 elevado a 32 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/mapa-memoria2.png)
 
 Esto es una cuestión de convenio. Cualquier orden sería válido. El criterio que usa el RISC-V es el de Little endian, que se resumen así: El byte de menor peso se sitúa SIEMPRE en la dirección menor (la alineada)
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/little-endian-02.png)
