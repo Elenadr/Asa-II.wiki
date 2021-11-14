@@ -29,6 +29,19 @@ Escribe un programa en ensamblador (init.s) para inicializar los registros x5, x
 #-- tiene 10 instucciones
 #-- ocupa 10x4 = 40 nbytes
 ```
+init.hex
+```hexadecimal
+00500293
+00600313
+00700393
+00800413
+005007b3
+00600833
+007008b3
+00800933
+00a00893
+00000073
+```
 # Ejercicio 2
 *  ¿Cuántas palabras hay almacenadas en el segmento de datos?
 * ¿Cuántos bytes ocupa el segmento de datos?
