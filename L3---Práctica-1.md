@@ -115,7 +115,18 @@ e:
 #-- 7. -- Vuelca el segmento de datos a un fichero en formato hexadecimal
 
 ```
+00000001
+00000002
+00000003
+00000004
+0000000a
+00000014
+0000001e
+00000000
+.....
+00000000
 
+```
 # Ejercicio 3
 Escribe un programa (variables4.s) que tenga un segmento de datos con 4 variables: v1, v2, v3 y v4, inicializadas con los valores 0x12345678, 0x11223344, 0xCACABACA, 0x00FABADA respectivamente. En el segmento de código sólo deben estar las instrucciones para terminar
 
