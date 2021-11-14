@@ -33,6 +33,29 @@ Este programa de ejemplo lo forman las siguientes instrucciones: 0x00000293, 0x0
 
 Las instrucciones en su formato numérico, las que realmente entiende el procesador, se denominan código máquina
 
+Los bytes pueden estar en cualquier posición de memoria. Los referenciamos para leeerlos y escribirlos sin mayor problema. Sin embargo, cuando trabajamos con datos mayores que un byte, como las medias palabras (2 bytes), las palabras (4 bytes) o las dobles palabras (8 bytes) la dirección en la que se encuentren tiene un impacto directo en el número de accesos a memoria, y por tanto en el rendimiento del procesador
+
+En vez de direcciones pares o impares, hablamos de direcciones ALINEADAS o NO ALINEADAS. Si el dato al que acceder está en una dirección Alineada, sólo se necesita una operación de memoria, mientras que si está en direcciones NO alineadas serán necesarios dos accesos
+
+* Alineadas
+
+En el caso de los bytes, TODAS las direcciones están alineadas. Esto significa que siempre podemos acceder a los bytes de forma individual y que sólo se requiere una operación de memoria
+
+Las medias palabras (16 bits) ocupan 2 bytes, por lo que sólo están alineadas las que se encuentran en direcciones pares. Por tanto, su último dígito (en hexadecimal) siempre acaba en 0, 2, 4, 6, 8, A, C ó E
+
+Las palabras (32 bits) ocupan 4 bytes. Sus direcciones alineadas son múltiplo de 4. En hexadecimal son las que terminan en 0, 4, 8 ó C
+
+Por último, las dobles palabras (64 bits) ocupan 8 bytes. Sus direcciones alineadas son múltiplos de 8. En hexadecimal acaban en 0 ó 8
+
+# Tipos de instrucciones
+* Tipo R -> add y subb
+* Tipo I -> addi y load
+* Tipo S -> store
+* Tipo B -> salto
+* Tipo U -> auip y lui
+* Tipo J -> jal. Es el mismo formato U, pero los bits del inmediato están en diferentes posiciones
+
+![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S04/RISCv-resumen.png)
 
 El mapa de memoria
 
