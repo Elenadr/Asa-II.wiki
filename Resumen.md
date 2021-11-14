@@ -1,26 +1,31 @@
-Instrucción addi
+# 1. Instrucciones
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L03/instrucciones.png)
+
+_**La dirección a la que se accede tiene que estar situada en un registro, al que se le suma un desplazamiento (offset), que puede ser 0. Sólo se puede acceder a la memoria de esta forma (no hay más modos de direccionamiento)**_
+# 2. Pseudo-instrucciones
+Instrucciones equivalentes, porque li y mv son pseudoinstruccioness
+
+addi x5, x0, 30  <-> li x5, 30
+add x10, x0, x5 <-> mv x10, x5
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L03/pseudo-instrucciones.png)ç
+
+# 3. Segmentos
+
+* **.text**, no genera ninguna instrucción pero sirve para informar que lo que está dentro es el código a ejecutar.
 
 
-![]( https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L01/addi-01.png)
+* **.data**, comienza a partir de la dirección 0x10010000, justo después del segmento de código. lo que viene a continuación son datos, y que por tanto se deben almacenar en el segmento de datos
 
-Instrucción add
+* **.word**, Almacenar en el segmento de datos las palabras indicadas (32-bits)
 
-![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/add-01.png)
+# 4. Valores permitidos
 
-Instrucción sub
+* Palabras, **word** 32 bits
+* Medias palabras, **half-word** 16 bits
+* Bytes, **byte**
 
-![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/sub-01.png)
-
-Instrucción li (load inmediate)
-
-![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L03/li-01.png)
-
-Instrucción mv (move to)
-
-
-![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L03/mv-01.png)
-
-![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/instrucciones.png)
 En el RISC-V que usamos las instrucciones son de 32-bits, por lo que cada una ocupa 4 bytes. Por eso la segunda instrucción está en la dirección 0x00400000 + 4 = 0x00400004 y la tercera en la 0x00400008
 Este programa de ejemplo lo forman las siguientes instrucciones: 0x00000293, 0x00128293, 0xffdff06f, y ocupa en total 12 bytes
 
@@ -38,7 +43,3 @@ Esto es una cuestión de convenio. Cualquier orden sería válido. El criterio q
 li es una pseudoinstrucción
 ls -l contador.bin
 
-Instrucciones equivalentes
-
-addi x5, x0, 30  <-> li x5, 30
-add x10, x0, x5 <-> mv x10, x5
