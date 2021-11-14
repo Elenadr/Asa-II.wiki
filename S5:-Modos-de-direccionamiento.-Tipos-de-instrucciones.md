@@ -131,6 +131,7 @@ Indicar:
     b) ¿Cuantos accesos de escritura a memoria se han realizado en total? 
  
 |Instrucción 	|Dir alineada 	|Accesos escritura|
+|--|--|--|
 |store_byte x1, 0xBA05 	|si 	|1
 |store_byte x1, 0xBA1F 	|si 	|1
 |store_byte x2, 0xBA10 	|si 	|1
@@ -145,10 +146,22 @@ Indicar:
 # Ejercicio 5
 
 En un computador con arquitectura base RV64I (Risc-V de 64 bits) se ha definido un array de dobles palabras en un lenguaje de alto nivel. Implementar en ensamblador de ese computador las instrucciones que permite calculas las siguientes expresiones. Supón que la dirección base del array A se encuentra en el registro s0, y la variable h en el registro s1
+* a) a = h + A[8]. Utiliza el registro t0 para la variable a
+El enunciado nos proporciona la dirección base del array, que está en s0 y también la variable h, que está en el registro s1. Para implementar la expresión lo primero es obtener el elemento A[8] que está en memoria. Esto lo hacemos una instrucción de load-doble word (ld). El elemento del array a leer es el que tiene índice 8. Como es un array de dobles palabras, este elemento se encuentra en la dirección A + 8 * 8 (ya que una doble palabra son 8 bytes)
 
-    a) a = h + A[8]. Utiliza el registro t0 para la variable a
-    b) A[12] = h + A[8]. El resultado de h + A[8] se almacena en el propio array A, en el índice 12. 
+El código pedido es el siguiente:
+```
+ld t1, 64(s0)    #-- t1 = A[8]
+addi t0, s1, t1  #-- t0 = h + A[8]
 
+```
+* b) A[12] = h + A[8]. El resultado de h + A[8] se almacena en el propio array A, en el índice 12. 
+Para almacenar h + A[8] en la posición 12 del array hay que obtener su dirección: A + 12 * 8 = A + 96. En el apartado anterir ya tenemos en el registro t0 el resultado h + A[8], así que simplemente habrá que guardar t0 en la dirección A + 96 usando la instrucción store-double-word (sd). El programa completo es:
+```assembly
+ld t1, 64(s0)    #-- t1 = A[8]
+addi t0, s1, t1  #-- t0 = h + A[8]
+sd t0, 96(s0)    #-- A[12] = h + A[8]
+```
 
 # Ejercicio 6
 
@@ -159,11 +172,10 @@ A[12] = h + A[i]
 Supón que la dirección base del array A se encuentra en el registro s3, la variable h en el registro s2 y la variable i en el registro s1
 
 Implementar en ensamblador de ese computador las instrucciones que permite calcular esa expresión para los siguientes tipos de datos almacenados en el array:
-
-a) Los elementos del array son dobles palabras
-b) Los elementos del array son palabras
-c) Los elementos del array son medias palabras
-d) Los elementos del array son bytes. 
+* a) Los elementos del array son dobles palabras
+* b) Los elementos del array son palabras
+* c) Los elementos del array son medias palabras
+* d) Los elementos del array son bytes. 
 
 # Ejercicio 7
 
