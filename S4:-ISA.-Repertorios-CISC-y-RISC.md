@@ -155,7 +155,7 @@ b) Calcula el tráfico total (en bytes) entre el procesador y la memoria cuando 
 Las instrucciones de load y store ocupan 5 bytes (40 bits) y al ejecutarse realizan la lectura/escritura de un dato de 4 bytes (32 bits)
 Las instrucciones add y sub ocupan 2 bytes (16 bits) y al ejecurse no acceden a memoria por lo que no generan tráfico de datos
 |Instruccion| 	Trafico Instruciones (bytes) 	|Trafico datos (Bytes) |	Total (bytes)|
-|--|--|--|--|--|
+|--|--|--|--|
 |load x1, a |	5 	|4 	|9|
 |load x2, b 	|5 	|4 	|9|
 |load x3, c |	5 	|4 	|9|
@@ -164,7 +164,7 @@ Las instrucciones add y sub ocupan 2 bytes (16 bits) y al ejecurse no acceden a 
 |sub x5, x5, x3 |2 	|0 	|2|
 |add x5, x5, x4 |2 	|0 	|2|
 |store x5, f 	|5 	|4 	|19
-|Total 	31 	|20 	|51|
+|Total 	|31 	|20 	|51|
 # Ejercicio 5
 
 Un computador B tiene una arquitectura registro-memoria, con 16 registros de propósito general de 32 bits. Las direcciones de memoria son de 32 bits y las variables almacenadas en memoria son palabras de 32 bits también. El fabricante nos proporciona el formato de las instrucciones store así como las de suma (add) y resta (sub). La operación de suma realiza esta operación: Reg = Reg + dato, y la de resta: Reg = Reg - dato
@@ -172,4 +172,19 @@ Un computador B tiene una arquitectura registro-memoria, con 16 registros de pro
 En memoria están almacenadas las variables a, b, c y d. Se quiere hacer la operación f = (a + b) - c + d, dejando el resultado en la variable de memoria f (Misma operación que en el ejercicio anterior). Suponed que los registros del computador B están inicialmente a 0
 
 a) Escribe el programa en ensamblador del computador B que realiza esta operación
+```assembly
+#-- Realizar las operaciones
+add x1, a  #-- x1 = 0 + a
+add x1, b  #-- x1 = (a + b)
+sub x1, c  #-- x1 = (a + b) - c
+add x1, d  #-- x1 = (a + b) - c + d
+
+#-- Almacenar el resultado en memoria
+store x1, f
+
+```
 b) Calcula el tráfico total (en bytes) entre el procesador y la memoria cuando se ejecuta este programa
+
+Todas las instrucciones ocupan 5 bytes (40 bits), y todas realizan acceso a memoria, por lo que su tráfico de datos es de 4 bytes
+
+El tráfico total debido a la lectura de las instrucciones es de 5 * 5 = 25 bytes. El trafíco debido a los datos es de 5 * 4 = 20 bytes. El tráfico total es de 25 + 25 = 45 bytes
