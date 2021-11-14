@@ -82,3 +82,4 @@ Optimización 	|Difícil 	|más fácil
 
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
+S05, Ejercicio 4, store_byte x2, 0xBA10??
