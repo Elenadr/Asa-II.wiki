@@ -43,3 +43,17 @@ Esto es una cuestión de convenio. Cualquier orden sería válido. El criterio q
 li es una pseudoinstrucción
 ls -l contador.bin
 
+# Risc vs Cisc
+
+|Criterio 	|CISC 	|RISC|
+|--|--|--|
+Tamaño repertorio 	|Muchas instrucciones 	|Pocas instrucciones
+Tamaño instrucciones 	|Variable 	|Fijo
+Modos direccionamiento 	|Muchos 	|muy pocos
+Programa en ensamblador 	|Más cortos 	|Más largos
+Compilador 	|Más sencillo 	|Más complejo
+Hardware 	|Más complejo, lento y caro 	|Sencillo, rápido y barato
+Optimización 	|Difícil 	|más fácil
+
+S04, Ejercicio 4, b
+¿Por que el tráfico de datos es 4bytes?
