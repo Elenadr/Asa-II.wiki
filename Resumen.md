@@ -21,10 +21,12 @@ add x10, x0, x5 <-> mv x10, x5
 * **.word**, Almacenar en el segmento de datos las palabras indicadas (32-bits)
 
 # 4. Valores permitidos
-
+* Dobles Palabras 64 bits
 * Palabras, **word** 32 bits
 * Medias palabras, **half-word** 16 bits
 * Bytes, **byte**
+
+
 
 En el RISC-V que usamos las instrucciones son de 32-bits, por lo que cada una ocupa 4 bytes. Por eso la segunda instrucción está en la dirección 0x00400000 + 4 = 0x00400004 y la tercera en la 0x00400008
 Este programa de ejemplo lo forman las siguientes instrucciones: 0x00000293, 0x00128293, 0xffdff06f, y ocupa en total 12 bytes
