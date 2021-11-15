@@ -8,7 +8,7 @@
 * [S6 - Electrónica](https://github.com/Elenadr/Asa-II/wiki/S6:-Nivel-de-Electr%C3%B3nica-Digital)
 * [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
 * [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
-* [S9 - Moniciclo (II)](https://github.com/Elenadr/Asa-II/wiki/S9:-NanoRISC-V-Moniciclo-(II)
+* [S9 - Moniciclo](https://github.com/Elenadr/Asa-II/wiki/S9:-NanoRISC-V-Moniciclo-(II))
 * [S10 - Multiciclo](https://github.com/Elenadr/Asa-II/wiki/S10:-Procesador-NanoRISC-V-Multiciclo)
 ## Sesiones práctica
 * [L1-P1 - Rars](https://github.com/Elenadr/Asa-II/wiki/L1---Pr%C3%A1ctica-1) 
