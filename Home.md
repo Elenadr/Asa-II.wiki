@@ -1,8 +1,6 @@
 Welcome to the Asa-II wiki!
 # Resumenes
-* Resumen de Primera parte
-***
- 
+* Resumen de Primera parte 
 # Episodio I  
 ## Ejercicio de Sesiones de teoría
 * S3 - Rendimiento
@@ -23,8 +21,8 @@ Welcome to the Asa-II wiki!
 
 # Episodio II
 ## Ejercicios de Sesiones de teoría
-
-
+* S9: NanoRISC-V Moniciclo (II)
+* S10: Procesador NanoRISC-V Multiciclo
 ## Ejercicios de Sesiones de Laborarorio
 * L7-P3 - Bucles y saltos
 * L8-P3 - Cadenas II
