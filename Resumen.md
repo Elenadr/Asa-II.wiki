@@ -99,6 +99,12 @@ Frecuencia máxima de una la que puede funcionar este contador es de: 1 / (r1 + 
 # El computador NanoRisc-V
 ![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S05/nanoRISC-v-formato-1.png)
 
+la memoria principal se divide en dos memorias separadas, que físicamente están en chips distintos:
+* Memoria de instrucciones: Contiene nuestro programa (segmento de código)
+* Memoria de datos: Contiene las variables (Segmento de datos)
+
+# NanoRISC-V Monociclo
+
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
 Por que es una arquitectura registro a registro, sub y add no acceden a memoria nada más que para leer la instrucción, por eso su tráfico de datos es 0 bytes.
