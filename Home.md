@@ -1,6 +1,4 @@
 Welcome to the Asa-II wiki!
-![](https://raw.githubusercontent.com/Elenadr/Asa-II/main/L1/excited-girl-so-happy.gif)
-
 # Resumenes
 * Resumen de Primera parte
 ***
