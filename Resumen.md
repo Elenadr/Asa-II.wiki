@@ -57,16 +57,13 @@ Por último, las dobles palabras (64 bits) ocupan 8 bytes. Sus direcciones aline
 
 ![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S04/RISCv-resumen.png)
 
-El mapa de memoria
+# El mapa de memoria
 
 El RISC-V es de 32 bits. Eso significa que podemos acceder hasta 2 elevado a 32 direcciones, lo que nos da un total de 4GiB de almacenamiento. En cada dirección de memoria se almacena 1 byte
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/mapa-memoria2.png)
 
 Esto es una cuestión de convenio. Cualquier orden sería válido. El criterio que usa el RISC-V es el de Little endian, que se resumen así: El byte de menor peso se sitúa SIEMPRE en la dirección menor (la alineada)
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/little-endian-02.png)
-
-li es una pseudoinstrucción
-ls -l contador.bin
 
 # Risc vs Cisc
 
@@ -95,7 +92,16 @@ Decimos que una salida es transitoria cuando todavía no ha llegado el resultado
 Los circuitos secuenales almacenan información en su interior. Sus salidas no sólo dependen de las entradas, sino también de la información que habían almacenado previamente (su estado)
 
 Los circuitos secuenciales sólo funcionan cuando llega un flanco de subida del reloj (o de bajada, pero sólo en uno de los dos). En ese momento es cuando leen las entradas, capturan información del exterior y modifican sus salidas. Por tanto, estos circuitos NO CAMBIAN todo el rato, como pasaba con los combinaciones. Aunque cambie una entrada, su salida no cambia, hasta que no llegue un pulso del reloj (un latido del corazón.
+Frecuencia máxima de una la que puede funcionar este contador es de: 1 / (r1 + r2) siendo r1 y r2, los retardos de la parte combinacional y de la secuencial.
+* Si se superan los límites de la frecuencia, habrá circuitos que generen datos inválidos.
+* Si se trabaja por debajo de la frecuencia máxima los datos siempre serán válidos, pero el funcionamiento será más lento del que se podría obtener
+
+# El computador NanoRisc-V
+
+
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
+Por que es una arquitectura registro a registro, sub y add no acceden a memoria nada más que para leer la instrucción, por eso su tráfico de datos es 0 bytes.
 
 S05, Ejercicio 4, store_byte x2, 0xBA10??
+Se pierde el registro x2, porque el resgistro x7, escribe encima.
