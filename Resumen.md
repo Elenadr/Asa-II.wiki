@@ -127,6 +127,8 @@ El NanoRISC-V **monociclo** ejecuta las instrucciones en un único ciclo de relo
 5. **WriteBack** (WB): Captura del nuevo estado: actualización de los registros, el PC y escritura en la memoria de datos
 
 
+--
+--
 ### Mis dudas resueltas 
 * S04, Ejercicio 4, b
 
