@@ -1,12 +1,4 @@
 Welcome to the Asa-II wiki!
-
-
-Hey... You...
-
-
-Welcome!
-
-
 ![](https://raw.githubusercontent.com/Elenadr/Asa-II/main/L1/excited-girl-so-happy.gif)
 
 # Resumenes
@@ -32,7 +24,15 @@ Welcome!
 * L6-P2 - Cadenas
 
 # Episodio II
-## Ejercicio de Sesiones de teoría
+## Ejercicios de Sesiones de teoría
 
 
-## Ejercicio de Sesiones de Laborarorio
+## Ejercicios de Sesiones de Laborarorio
+* L7-P3 - Bucles y saltos
+* L8-P3 - Cadenas II
+* L9-P4 - Subrut. Nivel 1
+* L10-P4 - La Pila
+* L11-P4 - Recursividad
+* L12-P5 - Heap. Listas
+
+# Exámenes
