@@ -97,7 +97,7 @@ Frecuencia máxima de una la que puede funcionar este contador es de: 1 / (r1 + 
 * Si se trabaja por debajo de la frecuencia máxima los datos siempre serán válidos, pero el funcionamiento será más lento del que se podría obtener
 
 # El computador NanoRisc-V
-
+![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S05/nanoRISC-v-formato-1.png)
 
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
