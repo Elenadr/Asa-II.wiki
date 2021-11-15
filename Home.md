@@ -18,8 +18,8 @@ Welcome to the Asa-II wiki!
 * [L6: Prác 2-3: Cadenas](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
 # Episodio II
 ## Episodio II de Sesiones de teoría
-* [S9: NanoRISC-V Moniciclo (II)]()
-* [S10: Procesador NanoRISC-V Multiciclo]()
+* [S9: NanoRISC-V Moniciclo (II)](https://github.com/Elenadr/Asa-II/wiki/S9:-NanoRISC-V-Moniciclo-(II))
+* [S10: Procesador NanoRISC-V Multiciclo](https://github.com/Elenadr/Asa-II/wiki/S10:-Procesador-NanoRISC-V-Multiciclo)
 ## Episodio II de Sesiones de Laborarorio
 * [L7-P3 - Bucles y saltos]()
 * [L8-P3 - Cadenas II]()
