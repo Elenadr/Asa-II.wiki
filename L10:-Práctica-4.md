@@ -1,1 +1,269 @@
-L10-P4 - La Pila
+Nos acercamos al final del laboratorio. En el examen tendréis que hacer programas desde cero que tengan subrutinas de varios niveles, pila y habrá que preservar registros. Para entenderlo bien es necesario practicar. Mucho. Haz los ejercicios. Cuantos más mejor
+Ejercicio 1
+
+    Dentro de un programa principal se tiene el siguiente fragmento de código
+
+#....
+
+li s0, 30
+li t0, 5
+jal tarea1
+
+mv a0, s0
+mv a1, t0
+
+#....
+
+    ¿Cuanto valor a0?
+    ¿Cuanto vale a1?
+
+    Este fragmento de programa principal llama a la función print_int(num), que imprime en la connsola el número entero pasado como parámetro y no retorna ningún valor. ¿Es correcto? ¿Qué numeros se imprimen en la consola?
+
+#....
+
+li a0, 5
+jal print_int
+
+jal print_int 
+#.....
+
+    Este es un fragmento de código de un programa principal. ¿Cual es el valor del registro t0 al ejecutarse?
+
+li t0, 5
+li s0, 25
+jal tarea1
+
+addi s1, s0, 1
+
+jal tarea2
+
+addi s2, s1, 1
+mv t0, s0
+
+    La función tarea1() no tiene ningún parámetro de entrada, ni retorna ningún valor. Este es un fragmento de código de su implementacion
+
+# -- Punto de entrada
+tarea1: 
+   mv t1, s0
+
+#.....aquí habría más código...
+
+¿Se está violando el convenio de uso de registros?
+
+    La función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad. Este es un fragmento de su implementación. ¿Es correcto?
+
+#-- Punto de entrada
+inc: 
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+     ret
+
+    Este es el un fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1. ¿Es correcto?
+
+#-- Punto de entrada
+par:  
+
+    #.... resto de instrucciones
+
+    #.... es par
+    li t0, 1
+
+    #-- Imprimir mensaje
+    jal mensaje_par
+
+    #-- devolver codigo de retorno (que está en t0)
+    mv a0, t0
+    ret
+
+Ejercicio 2
+
+En los siguientes fragmentos de código se está violando alguno de los convenios. Escribir el código necesario para solucionarlo, de forma que se cumplan las normas de la ABI RISCV
+
+    Fragmento de código dentro de un programa principal
+
+#....
+
+li s0, 30
+li t0, 5
+jal tarea1
+
+mv a0, s0
+mv a1, t0
+
+#....
+
+    Este fragmento de programa principal. La función print_int(num) tiene un parámetro de entrada y ninguno de salida
+
+#....
+
+li a0, 5
+jal print_int
+
+jal print_int 
+#.....
+
+    Fragmento de la función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad
+
+#-- Punto de entrada
+inc: 
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+     ret
+
+    Fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1
+
+#-- Punto de entrada
+par:  
+
+    #.... resto de instrucciones
+
+    #.... es par
+    li t0, 1
+
+    #-- Imprimir mensaje
+    jal mensaje_par
+
+    #-- devolver codigo de retorno (que está en t0)
+    mv a0, t0
+    ret
+
+Ejercicio 3
+
+En un fichero tenemos este programa principal, que imprime un mensaje en la consola, llama a la función tarea1() y termina
+
+#-- Programa principal
+
+	.include "servicios.asm"
+	
+	.data
+msg:	.string "Programa principal\n"
+	
+	.text
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Llamar a la funcion tarea1
+	jal tarea1
+	
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
+
+La función tarea1() se encuentra en otro fichero:
+
+#---------------------------------
+#-- Subrutina Tarea 1
+#-- ENTRADAS: Ninguna
+#-- SALIDAS: Ninguna
+#---------------------------------
+
+	#-- Punto de entrada
+	.globl tarea1
+	
+	.include "servicios.asm"
+
+	.data
+msg:	.string "  Tarea 1\n" 	
+			
+	.text
+	
+	
+#-------- Punto de entrada
+tarea1:
+
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+			
+#------- Punto de salida
+	ret
+
+El ejecutar el programa principal, se obtiene esto en la consola:
+
+Modificar la función tarea1() para que imprima el mensaje, llame a la función tarea2(), definida en otro fichero separado, imprima de nuevo el mensaje y termine. La función tarea2() imprime el mensaje " Tarea2" y termina
+
+Al ejecutar el nuevo programa, la salida por consola debe ser como esta:
+
+Ejercicio 4
+
+Escribir un programa principal que pida al usuario un número entero y llame a la función print_int(num) que imprime este número precedido por la cadena "-->". La función print_int tiene como parámetro de entrada el número entero y no devuelve nada. Tanto el programa principal como la función print_int() deben estar en archivos separadados
+
+Esta es una animación del funcionamiento
+
+Ejercicio 5
+
+Ampliar el ejemplo anterior. La función print_int() debe imprimir un carácter '\n' al final. El programa pricipal debe invocar a la función operar(num) en vez de print_int() (el resto es igual). La subrutina operar() tiene como parámetro de entrada un número entero y no devuelve nada. Debe imprimir el valor del número entero pasado, llamando a print_int(), luego debe multiplicar este número por dos, llamando a la función mult2(), y finalmente debe volver a imprimir el número original llamando otra vez a print_int()
+
+En esta animación se muestra el fucionamiento:
+
+La función mult2(num) tiene como parámetro de entrada el número que se quiere multiplicar por dos. Como salida, devuelve por a0 el número multplicado por dos
+Ejercicio 6
+
+Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función operar() y la función print_vec()
+
+    La función print_vect(x,y) tiene dos argumentos de entrada que son números enteros: la coordenada x y la coordenada y. No tiene ningún parámetro de salida. Se imprime en la consola el vector de esta forma: "(x,y)"
+
+    La función operar(x,y) tiene los mismos argumentos que print_vec. Imprime en la consola el vector original (x,y), llamando a print_vec y otro debajo con las componentes incrementadas en una unidad (x+1, y+1) (también llamando a print_vec)
+
+    El programa principal pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
+
+Ejercicio 7
+
+Ampliar el programa anterior para que la función operar(x,y,incx,incy) admita ahora 4 argumentos: las coordenas x,y y los incrementos de x y de y. En vez de imprimirse el vector incrementado en una unidad cada componente, debe imprimir (x,y, x+incx, y+incy)
+
+El programa principal llamará a la función operar(x,y,10,100), usando los valores constantes 10 y 100 para el incremento de la x y la y respectivamente
+
+Ejercicio 8
+
+Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función box(car,anch,alt) y la función line(car,anch)
+
+    La line(car,anch) tiene dos argumentos de entrada. El primer es un caracter y el segundo un entero. No tiene ningún parámetro de salida. Se imprime una línea formada por el carácter car repetido anch veces
+
+    La función box(car, anch, alt) tiene tres argumentos de entrada: un carácter, la anchura y la altura. No tiene ningún parámetro de salida. Imprime un rectángulo en la consola formado por el carácter car, y con las dimensiones de altura y anchura indicadas en los parámetros
+
+    El programa principal pide al usuario que introduzca el carácter, la anchura y la altura. Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
+
+Ejercicio 9
+
+Escribe el siguiente programa, formado por dos ficheros independientes: el programa principal y la función concat(pcad1, pcad2)
+
+    La función concat(pcad1, pcad2) tiene dos argumentos de entrada: son punteros a dos cadenas. No tiene ningún parámetro de salida. La cadena 2 se copia al final de la cadena 1 (los caracteres '\n' y '\0' del cadena 1 se aliminan, sobreescribiendo encima los de la cadena 2) de forma que la cadena 1 es ahora una única cadena, formada mediante la concatenación de la primera con la segunda
+
+    El programa principal pide al usuario una cadena, luego un prefijo y finalmente un sufijo. Mediante llamadas a la función concat() debe construir una cadena formada por el prefijo-cadena-sufijo. Esta cadena se imprimirá en la consola
+
+Ejercicio 10
+
+Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función cifrar(pcad,k) y la función descifrar(pcad, k)
+
+    La función cifrar(pcad,k) tiene dos argumentos de entrada. El primer es un puntero a la cadena a cifrar y el segundo es la clave para cifrar. Es un número entero entre 1 y 255. Es el valor que se suma a cada carácter de la cadena original para cifrar
+
+    La función descifrar(pcad, k) tiene los mismos parámetros que la función cifrar() pero realiza el descifrado. Está implementanda llamando a la función de cifrar pero con la clave -k (la clave cambiada de signo)
+
+    El programa principal pide al usuario que introduzca una cadena inicial y la clave. Imprime primero la cadena sin cifrar. Luego llama a cifrar() y la imprime cifrada. Después llama a descifrar() y la imprime descifrada. Finalmente termina
+
