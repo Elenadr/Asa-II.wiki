@@ -1,14 +1,14 @@
 Welcome to the Asa-II wiki!
 # Resumenes
-* Resumen de Primera parte 
+* [Resumen de Primera parte](https://github.com/Elenadr/Asa-II/wiki/Resumen) 
 # Episodio I  
 ## Ejercicio de Sesiones de teoría
-* S3 - Rendimiento
-* S4 - CISC-RISC
-* S5 - Instrucciones
-* S6 - Electrónica
-* S7 - Computador
-* S8 - El procesador
+* [S3 - Rendimiento](https://github.com/Elenadr/Asa-II/wiki/S3:-Computadores-y-Rendimiento)
+* [S4 - CISC-RISC](https://github.com/Elenadr/Asa-II/wiki/S4:-ISA.-Repertorios-CISC-y-RISC)
+* [S5 - Instrucciones](https://github.com/Elenadr/Asa-II/wiki/S5:-Modos-de-direccionamiento.-Tipos-de-instrucciones)
+* [S6 - Electrónica](https://github.com/Elenadr/Asa-II/wiki/S6:-Nivel-de-Electr%C3%B3nica-Digital)
+* [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
+* [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
 
 ## Ejercicio de Sesiones de Laborarorio
 
