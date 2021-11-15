@@ -127,10 +127,15 @@ El NanoRISC-V **monociclo** ejecuta las instrucciones en un único ciclo de relo
 5. **WriteBack** (WB): Captura del nuevo estado: actualización de los registros, el PC y escritura en la memoria de datos
 
 
+### Mis dudas resueltas 
+* S04, Ejercicio 4, b
 
-S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
+
 Por que es una arquitectura registro a registro, sub y add no acceden a memoria nada más que para leer la instrucción, por eso su tráfico de datos es 0 bytes.
 
-S05, Ejercicio 4, store_byte x2, 0xBA10??
+* S05, Ejercicio 4 
+
+¿store_byte x2, 0xBA10?
+
 Se pierde el registro x2, porque el resgistro x7, escribe encima.
