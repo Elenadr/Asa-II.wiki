@@ -47,7 +47,7 @@ Las palabras (32 bits) ocupan 4 bytes. Sus direcciones alineadas son múltiplo d
 
 Por último, las dobles palabras (64 bits) ocupan 8 bytes. Sus direcciones alineadas son múltiplos de 8. En hexadecimal acaban en 0 ó 8
 
-# Tipos de instrucciones
+# 5. Tipos de instrucciones
 * Tipo R -> add y subb
 * Tipo I -> addi y load
 * Tipo S -> store
@@ -57,7 +57,7 @@ Por último, las dobles palabras (64 bits) ocupan 8 bytes. Sus direcciones aline
 
 ![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S04/RISCv-resumen.png)
 
-# El mapa de memoria
+# 6. El mapa de memoria
 
 El RISC-V es de 32 bits. Eso significa que podemos acceder hasta 2 elevado a 32 direcciones, lo que nos da un total de 4GiB de almacenamiento. En cada dirección de memoria se almacena 1 byte
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/mapa-memoria2.png)
@@ -65,7 +65,7 @@ El RISC-V es de 32 bits. Eso significa que podemos acceder hasta 2 elevado a 32 
 Esto es una cuestión de convenio. Cualquier orden sería válido. El criterio que usa el RISC-V es el de Little endian, que se resumen así: El byte de menor peso se sitúa SIEMPRE en la dirección menor (la alineada)
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L02/little-endian-02.png)
 
-# Risc vs Cisc
+# 7. Risc vs Cisc
 
 |Criterio 	|CISC 	|RISC|
 |--|--|--|
@@ -77,7 +77,7 @@ Compilador 	|Más sencillo 	|Más complejo
 Hardware 	|Más complejo, lento y caro 	|Sencillo, rápido y barato
 Optimización 	|Difícil 	|más fácil
 
-# Circuitos
+# 8. Circuitos
 2 tipos, combinacionales y secuenciales.
 Combinacionales, la salida depende excluivamente de las entradas.
 
@@ -96,14 +96,14 @@ Frecuencia máxima de una la que puede funcionar este contador es de: 1 / (r1 + 
 * Si se superan los límites de la frecuencia, habrá circuitos que generen datos inválidos.
 * Si se trabaja por debajo de la frecuencia máxima los datos siempre serán válidos, pero el funcionamiento será más lento del que se podría obtener
 
-# El computador NanoRisc-V
+# 9. El computador NanoRisc-V
 ![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S05/nanoRISC-v-formato-1.png)
 
 la memoria principal se divide en dos memorias separadas, que físicamente están en chips distintos:
 * Memoria de instrucciones: Contiene nuestro programa (segmento de código)
 * Memoria de datos: Contiene las variables (Segmento de datos)
 
-# NanoRISC-V Monociclo
+# 10. NanoRISC-V Monociclo
 
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
