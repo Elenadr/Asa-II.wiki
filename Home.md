@@ -21,10 +21,10 @@ Welcome to the Asa-II wiki!
 * [S9: NanoRISC-V Moniciclo (II)](https://github.com/Elenadr/Asa-II/wiki/S9:-NanoRISC-V-Moniciclo-(II))
 * [S10: Procesador NanoRISC-V Multiciclo](https://github.com/Elenadr/Asa-II/wiki/S10:-Procesador-NanoRISC-V-Multiciclo)
 ## Episodio II de Sesiones de Laborarorio
-* [L7-P3 - Bucles y saltos]()
-* [L8-P3 - Cadenas II]()
-* [L9-P4 - Subrut. Nivel 1]()
-* [L10-P4 - La Pila]()
-* [L11-P4 - Recursividad]()
-* [L12-P5 - Heap. Listas]()
+* [L7-P3 - Bucles y saltos](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3)
+* [L8-P3 - Cadenas II](https://github.com/Elenadr/Asa-II/wiki/L8:-Pr%C3%A1ctica-3)
+* [L9-P4 - Subrut. Nivel 1](https://github.com/Elenadr/Asa-II/wiki/L9:-Pr%C3%A1ctica-4)
+* [L10-P4 - La Pila](https://github.com/Elenadr/Asa-II/wiki/L10:-Pr%C3%A1ctica-4)
+* [L11-P4 - Recursividad](https://github.com/Elenadr/Asa-II/wiki/L11:-Pract-4-3:-Recursividad)
+* [L12-P5 - Heap. Listas](https://github.com/Elenadr/Asa-II/wiki/L12:-Pract-5-1.-Heap.-Listas)
 
