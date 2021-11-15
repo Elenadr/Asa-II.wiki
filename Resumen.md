@@ -117,6 +117,17 @@ El NanoRISC-V **monociclo** ejecuta las instrucciones en un único ciclo de relo
 
 ## Fases de la ejecución
 
+1. **Fetch** (IF): Obtener de la memoria la siguiente instrucción (apuntada por el PC)
+2. **Decode** (ID): Decodificación de la instrucción (¿Qué instrucción es?), separación de los siguientes campos y lectura de los operandos de los registros
+3. **Ejecución** (EX): Realización del cálculo indicado por la intrucción (Por medio de la ALU)
+* Instrucciones addi, add, sub, and, or: Cálculo de la operación
+* Instrucción beq: Realizar la comparación de los registros
+* Instrucciones load/store: Cálculo de la dirección de memoria (registro + offset)
+4. **Acceso a memoria** (MEM): Lectura del dato de la memoria (sólo instrucción load) _La fase de acceso a memoria sólo se usa con las instrucciones load. El resto de fases se usan con todas las instrucciones_
+5. **WriteBack** (WB): Captura del nuevo estado: actualización de los registros, el PC y escritura en la memoria de datos
+
+
+
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
 Por que es una arquitectura registro a registro, sub y add no acceden a memoria nada más que para leer la instrucción, por eso su tráfico de datos es 0 bytes.
