@@ -80,6 +80,22 @@ Compilador 	|Más sencillo 	|Más complejo
 Hardware 	|Más complejo, lento y caro 	|Sencillo, rápido y barato
 Optimización 	|Difícil 	|más fácil
 
+# Circuitos
+2 tipos, combinacionales y secuenciales.
+Combinacionales, la salida depende excluivamente de las entradas.
+
+Salida estable y salida transitoria
+
+En los circuitos combinacionales, en cuanto cambia una entrada, la salida se recalcula y se obtiene el resultado correcto al cabo de un tiempo igual al retardo. Decimos que una salida es estable, o que un circuito combinacional es estable cuando ha transcurrido un tiempo mayor o igual al retardo desde que se cambió alguna de las entradas
+
+Decimos que una salida es transitoria cuando todavía no ha llegado el resultado final, y por tanto esa salida todavía NO es válida
+
+    Regla de diseño: Los resultados de los circuitos combinacionales sólo se pueden almacenar cuando sus salidas sean estables
+
+Los circuitos secuenales almacenan información en su interior. Sus salidas no sólo dependen de las entradas, sino también de la información que habían almacenado previamente (su estado)
+
+Los circuitos secuenciales sólo funcionan cuando llega un flanco de subida del reloj (o de bajada, pero sólo en uno de los dos). En ese momento es cuando leen las entradas, capturan información del exterior y modifican sus salidas. Por tanto, estos circuitos NO CAMBIAN todo el rato, como pasaba con los combinaciones. Aunque cambie una entrada, su salida no cambia, hasta que no llegue un pulso del reloj (un latido del corazón.
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
+
 S05, Ejercicio 4, store_byte x2, 0xBA10??
