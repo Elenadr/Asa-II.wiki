@@ -6,7 +6,7 @@
 * [S4 - CISC-RISC](https://github.com/Elenadr/Asa-II/wiki/S4:-ISA.-Repertorios-CISC-y-RISC)
 * [S5 - Instrucciones](https://github.com/Elenadr/Asa-II/wiki/S5:-Modos-de-direccionamiento.-Tipos-de-instrucciones)
 * [S6 - Electrónica](https://github.com/Elenadr/Asa-II/wiki/S6:-Nivel-de-Electr%C3%B3nica-Digital)
-* [S7 - Computador]()
+* [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
 * [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
 ## Sesiones práctica
 * [L1-P1 - Rars](https://github.com/Elenadr/Asa-II/wiki/L1---Pr%C3%A1ctica-1) 
