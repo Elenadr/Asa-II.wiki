@@ -1,5 +1,5 @@
 Nos acercamos al final del laboratorio. En el examen tendréis que hacer programas desde cero que tengan subrutinas de varios niveles, pila y habrá que preservar registros. Para entenderlo bien es necesario practicar. Mucho. Haz los ejercicios. Cuantos más mejor
-Ejercicio 1
+# Ejercicio 1
 
     Dentro de un programa principal se tiene el siguiente fragmento de código
 
@@ -82,7 +82,7 @@ par:
     mv a0, t0
     ret
 
-Ejercicio 2
+# Ejercicio 2
 
 En los siguientes fragmentos de código se está violando alguno de los convenios. Escribir el código necesario para solucionarlo, de forma que se cumplan las normas de la ABI RISCV
 
@@ -141,7 +141,7 @@ par:
     mv a0, t0
     ret
 
-Ejercicio 3
+# Ejercicio 3
 
 En un fichero tenemos este programa principal, que imprime un mensaje en la consola, llama a la función tarea1() y termina
 
@@ -210,20 +210,20 @@ Modificar la función tarea1() para que imprima el mensaje, llame a la función 
 
 Al ejecutar el nuevo programa, la salida por consola debe ser como esta:
 
-Ejercicio 4
+# Ejercicio 4
 
 Escribir un programa principal que pida al usuario un número entero y llame a la función print_int(num) que imprime este número precedido por la cadena "-->". La función print_int tiene como parámetro de entrada el número entero y no devuelve nada. Tanto el programa principal como la función print_int() deben estar en archivos separadados
 
 Esta es una animación del funcionamiento
 
-Ejercicio 5
+# Ejercicio 5
 
 Ampliar el ejemplo anterior. La función print_int() debe imprimir un carácter '\n' al final. El programa pricipal debe invocar a la función operar(num) en vez de print_int() (el resto es igual). La subrutina operar() tiene como parámetro de entrada un número entero y no devuelve nada. Debe imprimir el valor del número entero pasado, llamando a print_int(), luego debe multiplicar este número por dos, llamando a la función mult2(), y finalmente debe volver a imprimir el número original llamando otra vez a print_int()
 
 En esta animación se muestra el fucionamiento:
 
 La función mult2(num) tiene como parámetro de entrada el número que se quiere multiplicar por dos. Como salida, devuelve por a0 el número multplicado por dos
-Ejercicio 6
+# Ejercicio 6
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función operar() y la función print_vec()
 
@@ -233,13 +233,13 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
 
     El programa principal pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
 
-Ejercicio 7
+# Ejercicio 7
 
 Ampliar el programa anterior para que la función operar(x,y,incx,incy) admita ahora 4 argumentos: las coordenas x,y y los incrementos de x y de y. En vez de imprimirse el vector incrementado en una unidad cada componente, debe imprimir (x,y, x+incx, y+incy)
 
 El programa principal llamará a la función operar(x,y,10,100), usando los valores constantes 10 y 100 para el incremento de la x y la y respectivamente
 
-Ejercicio 8
+# Ejercicio 8
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función box(car,anch,alt) y la función line(car,anch)
 
@@ -249,7 +249,7 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
 
     El programa principal pide al usuario que introduzca el carácter, la anchura y la altura. Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
 
-Ejercicio 9
+# Ejercicio 9
 
 Escribe el siguiente programa, formado por dos ficheros independientes: el programa principal y la función concat(pcad1, pcad2)
 
@@ -257,7 +257,7 @@ Escribe el siguiente programa, formado por dos ficheros independientes: el progr
 
     El programa principal pide al usuario una cadena, luego un prefijo y finalmente un sufijo. Mediante llamadas a la función concat() debe construir una cadena formada por el prefijo-cadena-sufijo. Esta cadena se imprimirá en la consola
 
-Ejercicio 10
+# Ejercicio 10
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función cifrar(pcad,k) y la función descifrar(pcad, k)
 
