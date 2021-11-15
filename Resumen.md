@@ -104,6 +104,18 @@ la memoria principal se divide en dos memorias separadas, que físicamente está
 * Memoria de datos: Contiene las variables (Segmento de datos)
 
 # 10. NanoRISC-V Monociclo
+El NanoRISC-V **monociclo** ejecuta las instrucciones en un único ciclo de reloj, por lo que tiene un CPI de 1. Todos los cálculos se realizan usando circuitos combinacionales y al llegar el flanco de subida del siguiente ciclo se actualiza el estado del procesador
+
+* El **funcionamiento** se describe utilizando el esquema que ya conocemos del **encadenamiento de la parte secuencial** con la parte **combinacional**. La parte combinacional es la encargada de calcular el estado siguientes: es decir, calcular cuáles serán los nuevos valores internos del procesador una vez que se ha ejecutado la instrucción
+
+* La **frecuencia máxima** de funcionamiento del procesador monociclo viene determinado por la suma de los retardos de la parte secuencial (actualización estado) y de la parte combinacional (calculo del siguiente estado). Fmax = 1/(r1 +r2)
+         * El retardo de la parte combinacional viene dado por su camino crítico
+         * El retardo de la parte combinacional lo determina la instrucción más lenta
+* El **estado** del procesador está determinado por _(Este estado se actualiza con cada flanco de subida del reloj del sistema)_:
+         * El PC: El contador de programa. Dirección de la instrucción a ejecutar
+         * Los registros x1-x31
+
+## Fases de la ejecución
 
 S04, Ejercicio 4, b
 ¿Por que el tráfico de datos es 4bytes?
