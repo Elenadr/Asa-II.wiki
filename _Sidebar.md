@@ -1,4 +1,4 @@
-# [Home](https://github.com/Elenadr/Asa-II/wiki)
+# [Índice](https://github.com/Elenadr/Asa-II/wiki)
 ## Cosas para recordar
 * [Resumen primer parcial](https://github.com/Elenadr/Asa-II/wiki/Resumen)
 ## Sesiones teoría
