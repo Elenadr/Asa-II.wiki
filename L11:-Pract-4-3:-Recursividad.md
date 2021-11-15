@@ -1,7 +1,7 @@
 Los programas recursivos hay que tratarlos igual si fuesen llamadas a subrutina a funciones diferentes, que están en niveles inferiores. Hay que aplicar el mismo convenio de uso de los registros. La única diferencia es que se llama a una función con el mismo nombre. Pero no hay que olvidar que es una llamada a una subrutina en el nivel inferior, aunque tenga el mismo nombre.
 
 La única forma de dominar la recursividad es practicarla. Haz los ejercicios. Practica. Si dominas esto, dominas todo lo que hemos hecho hasta ahora
-Ejercicio 1
+# Ejercicio 1
 
 Escribe un programa principal que calcule la longitud de una cadena introducida por el usuario y la imprima en la consola. Debe llamar a la función len(pcad) que recibe como argumento de entrada un puntero a la cadena y devuelve su longitud. Esta función se debe implementar de forma recursiva, siguiendo este algoritmo escrito en pseudocódigo python:
 
@@ -14,7 +14,7 @@ def len(cad):
 Donde cad([1:) es la cadena sin el primer carácter
 
 La subrutina len() debe estar en un fichero separado
-Ejercicio 2
+# Ejercicio 2
 
 Escribe un programa principal que pida al usuario una cadena y la imprima del revés. Ej. Si el usuario introduce "Hola", se imprimirá "aloH". El programa principal llamará a la función print_reverse(pcad) que tiene como parámetro de entrada el puntero a la cadena a imprimir al revés. No devuelve ningún valor
 
@@ -28,7 +28,7 @@ def printn_reverse(cad):
      print(cad[0])
 
 La subrutina print_reverse() debe estar en un fichero separado
-Ejercicio 3
+# Ejercicio 3
 
 Escribir un programa principal que pida al usuario una cadena y luego un carácter. Se debe imprimir el número de esos caracteres que hay en la cadena. Para ello el programa principal deberá llamar a la función int count_char(pcad, car), cuyo primer argumento es un puntero a la cadena y el segundo es el carácter a contar. La función devuelve el número esos caracteres que hay en la cadena
 
@@ -47,7 +47,7 @@ def count_char(cad, car):
 
 En esta animación se muestra en funcionamiento:
 
-Ejercicio 4
+# Ejercicio 4
 
 Escribe un programa principal que pida al usuario un número, como cadena de caracteres, que lo convierta a su correspondiente número entero y que lo imprima. Se supondrá que el usuario sólo introduce los caracteres '0'-'9', de forma que NO hay que gestionar errores
 
@@ -68,7 +68,7 @@ def conv(cad):
 En esta animación se muestra en funcionamiento:
 
 La subrutina conv() debe estar en un fichero separado
-Ejercicio 5
+# Ejercicio 5
 
 Escribir un programa principal para cifrar y descifrar una cadena introducida por el usuario. Primero se pide la cadena, luego la clave y se llama a la función cifrar(pcad1, pcad2, K) para cifrarla. Se imprime la cadena cifrada, se descifra llamando a la función cifrar con el parémtro -K y se imprime
 
@@ -91,7 +91,7 @@ función cifrar(cad1, cad2, K):
 En esta animación se muestra en funcionamiento:
 
 La subrutina cifrar() debe estar en un fichero separado
-Ejercicio 6
+# Ejercicio 6
 
 Escribe un programa principal que calcule el valor máximo de una serie de bytes almacenados en memoria de forma consecutiva. En el programa principal se define esta serie en tiempo de compilación usando la directiva .byte. El último byte de la serie debe ser el 0, que indica el final. Por ejemplo:
 
@@ -112,7 +112,7 @@ def maximo(pdat):
         return m                              
 
 La subrutina maximo() debe estar en un fichero separado
-Ejercicio 7
+# Ejercicio 7
 
 Escribe un programa principal que pida al usuario el número del término de Fibonacci (n) a calcular y que imprima su valor. Para ello deberá llamar a la función Fibo(n), que tiene un argumento con el término a calcular y devuelve su valor. Esta función se debe implementar siguiente este algoritmo recursivo, descrito en pseudocódigo python:
 
@@ -125,7 +125,7 @@ def fibo(n):
 Así, por ejempplo, si se introduce n=10, el resultado deberá ser 55
 
 La subrutina fibo() debe estar en un fichero separado
-Ejercicio 8
+# Ejercicio 8
 
 El objetivo es hacer un programa principal para evaluar expresiones que sean sumas de números de un único dígito (para hacerlo más sencillo), como por ejemplo esta:
 
@@ -176,7 +176,7 @@ Asi, por ejemplo, si se prueba con la siguiente expresión:
 expr:	.string "1+5+3+4+5+8+9+0+1+0+0+0+0+0+0+0\n"
 
 El programa principal imprimirá en la pantalla el valor: 36. Todas las funciones se harán en ficheros separados
-Ejercicio 9
+# Ejercicio 9
 
 Queremos programar un contador ascendente, que vaya desde 1 hasta 9 en el display de 7 segmentos derecho (que se encuentra mapeado en la dirección 0xFFFF0010). Para ello necesitamos crear la función print_display(n) a la que se le pasa el número entero a mostrar en el display (0 - 9). No devuelve nada
 
@@ -194,7 +194,7 @@ def contar_up(n):
     print_display(n) 
 
 El programa principal inicializa el display a 0 llamando a la función display_print(0), luego llamará a contar_up(9) y terminará. Todas las funcniones se implementarán en ficheros separados
-Ejercicio 10
+# Ejercicio 10
 
 Queremos hacer ahora una cuenta descendente, desde 9 hasta 1, modificando el programa del ejercicio 9. La función para realizar la cuenta descendente la hace ahora la función count_down(n), donde n indica el número desde el que comienza la cuenta. Esta función se debe implementar también de forma recursiva.
 
