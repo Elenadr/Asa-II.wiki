@@ -19,6 +19,15 @@ add x10, x0, x5 <-> mv x10, x5
 * **.data**, comienza a partir de la dirección 0x10010000, justo después del segmento de código. lo que viene a continuación son datos, y que por tanto se deben almacenar en el segmento de datos
 
 * **.word**, Almacenar en el segmento de datos las palabras indicadas (32-bits)
+* **.eqv**, Directiva que se utiliza para definir constantes
+* **.string**, (que es un alias de la directiva .asciiz) Para escribir cadenas de texto
+* **.space**, sirva para especificar el número de bytes que queremos reservar.
+* **.align**, le dice al ensamblador que la siguiente direción esté alineada. 
+* **.byte**,  almacenar bytes aislados en la memoria
+* **.half**, definir variables de tipo media-palabra 
+* **.include**, el ensamblador del RARs incluye una directiva que permite incluir otro fichero en ensamblador dentro de nuestro fichero.
+
+
 
 # 4. Valores permitidos
 * Dobles Palabras 64 bits
@@ -129,6 +138,37 @@ El NanoRISC-V **monociclo** ejecuta las instrucciones en un único ciclo de relo
 
 ![](https://github.com/myTeachingURJC/Arq-computadores-01/raw/main/wiki/S06/tablero-moniclo.png)
 --
+
+
+
+## Extra
+
+### Display 7 segmentos
+
+El rars tiene dos displays, el derecho y el izquierdo, están mapeados en las direcciones 0xFFFF0010 y 0xFFFF0011 
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L04/display-04.png)
+
+### Registros rars
+
+|Nombre| 	Nombre ABI |	Uso 	|Descripción|
+|--|--|--|--|
+|x0 	|zero 	|Zero 	|(Inmutable). Siempre está a 0|
+|x1 	|ra 	|Dirección de retorno 	|
+|x2 	|sp 	|Puntero de Pila (stack pointer) 	|Los accesos a la pila se hacen a través de este registro|
+|x3 	|gp 	|Puntero global (Global pointer) 	|NO USAR. Se reserva para la gestión de excepciones|
+|x4 	|tp 	|Puntero de hilo (Thread pointer) 	|NO USAR. Se reserva para la gestión de excepciones|
+|x5-x7 	|t0-t2 	|Registros temporales 	|Se usan en cualquier momento, por cualquiera, para cualquier uso|
+|x8-x9 	|s0-s1 	|Registro estáticos 	|Se garantiza que mantienen su valor al llamar a cualquier módulo|
+|x10-x17 	|a0-a7 	|Registro de argumentos 	|Son registros también temporales, usados para pasar datos entre módulos|
+|x18-x27 	|s2-s11 |	Registro estáticos 	|Se garantiza que mantienen su valor al llamar a cualquier módulo|
+|x28-x31 	|t3-t6 |	Registros temporales 	|Se usan en cualquier momento, por cualquiera, para cualquier uso|
+
+
+    t0-t6: Registros temporales. Los usaremos para cualquier cálculo intermedio o temporal
+    a0-a7: Registros de argumentos. Se usan para almacenar los argumentos en las llamadas a otros módulos, y pasar así información entre ambos módulos. Son registro temporales. Los podemos usar para cualquier cálculo intermedio
+--
+
 ### Mis dudas resueltas 
 * S04, Ejercicio 4, b
 
