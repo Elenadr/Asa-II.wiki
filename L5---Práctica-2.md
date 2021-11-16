@@ -165,7 +165,37 @@ Escribe un programa para pedir al usuario las 3 variables a,b y c, y calcular la
 # Ejercicio 5
 Escribre un programa para pedir un número entero (0 - 255) y escribirlo en el puerto de salida del display de 7 segmentos derecho. Comprueba que funciona bien introduciendo diferentes valores. Por ejemplo, con el 255 (0xFF) se deben encender todos los segmentos (NOTA: No se está pidiendo que se visualice el número que introduce el usuario, sino que este número se envíe al Display de 7 segmentos directamente)
 ```assembly
+#-- Ejercicio 5
+#-- Pedir un numero entero al usuario
+#-- y enviarlo tal cual al display de 7 segmentos derecho
+#-- Test: el 255 (0xFF) debe encender todos los segmentos
 
+	#--- Direccion donde está mapeado el display derecho
+	.eqv DISP_R 0xFFFF0010
+	.eqv EXIT 10
+	.eqv READ_INT 5
+	
+	
+	.text
+	
+	#-- Petición de los registroa al usuario
+
+	#-- leer por teclado  A
+	li, a7, READ_INT
+	ecall
+	#-- mover a var temporal t0
+	mv t0, a0
+	#-- t0 = puntero para acceder al display
+	li t0, DISP_R
+	
+	
+	#-- Sacar el valor por el puerto, para que se iluminen
+	#-- los segmentos del display
+	sw a0, 0(t0)
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
 ```
 # Ejercicio 6
 Escribe un programa que pida al usuario cuatro valores enteros y los deposite consecutivamente en el segmento de datos. Luego los debe leer de memoria e imprimirlos en la consola. Tras cada número se debe sacar una coma "," por la consola. Todavía no sabemos hacer bucles, así que las escrituras y las lecturas se hacen para las 4 posiciones de memoria, una detrás de otra
