@@ -23,5 +23,6 @@
 * [L10-P4 - La Pila](https://github.com/Elenadr/Asa-II/wiki/L10:-Pr%C3%A1ctica-4)
 * [L11-P4 - Recursividad](https://github.com/Elenadr/Asa-II/wiki/L11:-Pract-4-3:-Recursividad)
 * [L12-P5 - Heap. Listas](https://github.com/Elenadr/Asa-II/wiki/L12:-Pract-5-1.-Heap.-Listas)
-## Ejercicios examen
+## Exámenes
 * [Examen I](https://github.com/Elenadr/Asa-II/wiki/Examen)
+* [Examen teoría 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Examen-Teor%C3%ADa-17-11-2021)
