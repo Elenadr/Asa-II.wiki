@@ -28,6 +28,6 @@ Welcome to the Asa-II wiki!
 * [L11-P4 - Recursividad](https://github.com/Elenadr/Asa-II/wiki/L11:-Pract-4-3:-Recursividad)
 * [L12-P5 - Heap. Listas](https://github.com/Elenadr/Asa-II/wiki/L12:-Pract-5-1.-Heap.-Listas)
 # Exámenes
-* [Test práctica 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Examen)
+* [Test práctica 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Test-Pr%C3%A1ctica-17-11-2021)
 * [Test teoría 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Examen-Teor%C3%ADa-17-11-2021)
 
