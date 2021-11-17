@@ -20,7 +20,7 @@
 
 ### 3. Tenemos dos ordenadores, A y B, que ejecutan el mismo programa de prueba escrito en un lenguaje de alto nivel. El ordenador A tarda 4 segundos, mientras que el ordenador B lo hace en 6 segundos
 
-* a. ** El ordenador A es 1.5 veces más rápido que el B **
+* a. **El ordenador A es 1.5 veces más rápido que el B**
 
 * b. No se pueden comparar sin saber la frecuencia de cada procesador
 
