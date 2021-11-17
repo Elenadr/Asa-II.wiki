@@ -11,13 +11,13 @@ li a7, 10
 ecall
 ```
 
-a. El registo x5 tiene el valor 0x00
+* a. El registo x5 tiene el valor 0x00
 
-b. El programa no ensambla
+* b. El programa no ensambla
 
-c. El registro x4 tiene el valor 3
+* c. El registro x4 tiene el valor 3
 
-**d. El registro x5 tiene el valor 3**
+* **d. El registro x5 tiene el valor 3**
 
 
 ### 2. L1. Al ejecutar este programa:
@@ -30,13 +30,13 @@ addi x5, x4, 0xFFFFFFFF
 li a7, 10
 ecall
 ```
-a.5 palabras de 32 bits
+* a.5 palabras de 32 bits
 
-b.2 palabras de 64 bits y 1 de 32 bits
+* b.2 palabras de 64 bits y 1 de 32 bits
 
-c.Nada, porque no ensambla
+* c.Nada, porque no ensambla
 
-**d.24 bytes**
+* **d.24 bytes**
 
 ### 3. L1. Simula este programa. ¿Cuál es la cuarta instrucción que se ejecuta?
 ```assembly
@@ -50,13 +50,13 @@ bgt x3,x0, a
 li a7, 10
 ecall
 ```
-a.bgt x3,x0, a
+* a.bgt x3,x0, a
 
-**b.addi x3, x3, -1**
+* **b.addi x3, x3, -1**
 
-c.li a7, 10
+* c.li a7, 10
 
-d.addi x3, x0, 2
+* d.addi x3, x0, 2
 
 ### 4. L2. ¿Cual es el valor de la etiqueta c?
 ```assembly
@@ -71,13 +71,13 @@ add x6, x6, x5
 b c
 ```
 
-a.0x10010000
+* a.0x10010000
 
-**b.0x00400008**
+* **b.0x00400008**
 
-c.0x00128293
+* c.0x00128293
 
-d.0x00400000
+* d.0x00400000
 
 ### 5. L2. Sabiendo que el PC tiene el valor 0x00400010. ¿Qué instrucción de este program es la siguiente que se va a ejecutar?
 ```assembly
@@ -104,13 +104,13 @@ d:
   fin: ecall
 last:
 ```
-a.ninguna. Es un valor incorrecto del PC
+* a.ninguna. Es un valor incorrecto del PC
 
-b.addi x8, x8, 9
+* b.addi x8, x8, 9
 
-**c.sub x9, x7, x8**
+* **c.sub x9, x7, x8**
 
-d.add x6, x6, x6
+* d.add x6, x6, x6
 
 ### 6. L3. Indica cual de las siguiente afirmaciones es cierta
 ```assembly
@@ -123,13 +123,13 @@ dato: .word 0xCACABACA
       ecall
 ``` 
 
-a.Este programa tiene 3 instrucciones
+* a.Este programa tiene 3 instrucciones
 
-**b.Este programa tiene dos pseudo-instrucciones y una instrucción básica**
+* **b.Este programa tiene dos pseudo-instrucciones y una instrucción básica**
 
-c.Este programa ocupa 15 bytes
+* c.Este programa ocupa 15 bytes
 
-d.Al ejecutarlo, se asigna el valor 0xCACABACA al registro x5
+* d.Al ejecutarlo, se asigna el valor 0xCACABACA al registro x5
 
 
 ### 7. L3. ¿Qué hace este programa?
@@ -145,13 +145,13 @@ a:
    li x6, 0xFF
    sw x6, 4(x5)
 ```
-a.Carga en el registro x6 lo que hay en x5 + 4
+* a.Carga en el registro x6 lo que hay en x5 + 4
 
-b.La primera instrucción almacena el valor hexadecimal a en x5
+* b.La primera instrucción almacena el valor hexadecimal a en x5
 
-c.Tansfiere el valor del registro x9 al x6
+* c.Tansfiere el valor del registro x9 al x6
 
-**d.Almacena el valor 0xFF en la dirección 0x10010004**
+* **d.Almacena el valor 0xFF en la dirección 0x10010004**
 
 ### 8. L4:  ¿Qué hace el siguiente programa?
 ```assembly
@@ -185,13 +185,13 @@ t: .word 0X6F, 0X7F, 0X07, 0X7D, 0X6D, 0X66, 0X4F
    ecall
 ```
 
-a.Al terminar el programa el registro x10 vale 0x6F
+* a.Al terminar el programa el registro x10 vale 0x6F
 
-b.No hace nada, porque no accede a ningún periférico de salida
+* b.No hace nada, porque no accede a ningún periférico de salida
 
-**c.Saca por el display de 7 segmentos derecho los dígitos del 9 al 0 y termina**
+* **c.Saca por el display de 7 segmentos derecho los dígitos del 9 al 0 y termina**
 
-d.Saca el dígito 0 por el display de 7 segmentos derecho y termina
+* d.Saca el dígito 0 por el display de 7 segmentos derecho y termina
 
 ### 9.Analiza el siguiente programa:
 ```assembly
@@ -203,13 +203,13 @@ d.Saca el dígito 0 por el display de 7 segmentos derecho y termina
    ecall
 ```
 
-a.Se hace una llamada al sistema, pero es incorrecta
+* a.Se hace una llamada al sistema, pero es incorrecta
 
-**b.Imprime el numero 65 en hexadecimal en la consola**
+* **b.Imprime el numero 65 en hexadecimal en la consola**
 
-c.Se solicita el servicio 65 del sistema operativo
+* c.Se solicita el servicio 65 del sistema operativo
 
-d.Imprime en la consola el contenido de la dirección 65
+* d.Imprime en la consola el contenido de la dirección 65
 
 ### 10. L5. Este fragmento de código:
 ```assembly
@@ -218,9 +218,9 @@ d.Imprime en la consola el contenido de la dirección 65
   add t6, t3, t4
 ```
 
-**a.Calcula la expresión t6 = (t0 - t1) + (t2 + 5)**
+* **a.Calcula la expresión t6 = (t0 - t1) + (t2 + 5)**
 
-b.Calcula la expresión t6 = t3 - t4 + t2 + 5 -t1 + t0
+* b.Calcula la expresión t6 = t3 - t4 + t2 + 5 -t1 + t0
 
-c.Se usan los registros de manera incorrecta
+* c.Se usan los registros de manera incorrecta
 
