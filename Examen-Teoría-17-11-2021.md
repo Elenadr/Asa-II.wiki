@@ -1,6 +1,6 @@
 ### 1. Indica cuál de las siguientes afirmaciones relativas al rendimiento es correcta:
 
-* a. La segmentación es una técnica de diseño del procesador que nos permite aumentar su rendimiento
+*** a. La segmentación es una técnica de diseño del procesador que nos permite aumentar su rendimiento**
 
 * b. Las abstracciones son necesarios, pero complican los diseños
 
