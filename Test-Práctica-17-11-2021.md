@@ -30,13 +30,13 @@ addi x5, x4, 0xFFFFFFFF
 li a7, 10
 ecall
 ```
-* a.5 palabras de 32 bits
+* a. 5 palabras de 32 bits
 
-* b.2 palabras de 64 bits y 1 de 32 bits
+* b. 2 palabras de 64 bits y 1 de 32 bits
 
-* c.Nada, porque no ensambla
+* c. Nada, porque no ensambla
 
-* **d.24 bytes**
+* **d. 24 bytes**
 
 ### 3. L1. Simula este programa. ¿Cuál es la cuarta instrucción que se ejecuta?
 ```assembly
@@ -50,9 +50,9 @@ bgt x3,x0, a
 li a7, 10
 ecall
 ```
-* a.bgt x3,x0, a
+* a. bgt x3,x0, a
 
-* **b.addi x3, x3, -1**
+* **b. addi x3, x3, -1**
 
 * c.li a7, 10
 
