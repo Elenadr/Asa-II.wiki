@@ -1,6 +1,6 @@
 ### 1. Indica cuál de las siguientes afirmaciones relativas al rendimiento es correcta:
 
-*** a. La segmentación es una técnica de diseño del procesador que nos permite aumentar su rendimiento**
+* a. **La segmentación es una técnica de diseño del procesador que nos permite aumentar su rendimiento**
 
 * b. Las abstracciones son necesarios, pero complican los diseños
 
@@ -10,7 +10,7 @@
 
 ### 2. Indica cuál de la siguientes afirmaciones relativas a lenguajes de alto nivel y compiladores es correcta
 
-* a. El compilador traduce un código escrito en un lenguaje de alto nivel a lenguaje ensamblador, y el programa ensamblador genera el código máquina
+* a. **El compilador traduce un código escrito en un lenguaje de alto nivel a lenguaje ensamblador, y el programa ensamblador genera el código máquina**
 
 * b. En el código máquina no se usan variables
 
@@ -20,7 +20,7 @@
 
 ### 3. Tenemos dos ordenadores, A y B, que ejecutan el mismo programa de prueba escrito en un lenguaje de alto nivel. El ordenador A tarda 4 segundos, mientras que el ordenador B lo hace en 6 segundos
 
-* a. El ordenador A es 1.5 veces más rápido que el B
+* a. * El ordenador A es 1.5 veces más rápido que el B
 
 * b. No se pueden comparar sin saber la frecuencia de cada procesador
 
@@ -32,7 +32,7 @@
 
 * a. El algoritmo no influye en el rendimiento de un programa
 
-* b. El juego de instrucción de un procesador afecta al rendimiento del programa
+* b. **El juego de instrucción de un procesador afecta al rendimiento del programa**
 
 * c. El lenguaje de programación no influye en el rendimiento del programa
 
@@ -47,12 +47,12 @@
 
 * c. Este computador puede acceder como máximo a 2 elevado a 10 posiciones de memoria
 
-* d.Este computador puede tener como máximo 8 instrucciones
+* d. **Este computador puede tener como máximo 8 instrucciones**
 
 ### 6.El computador A tiene una arquitectura registro-registro, mientras que el computador B es de tipo memoria-registro. Indica qué afirmación es correcta:
 
 
-* a. El tráfico generado por los datos del computador A es mejor que el del computador B, en general
+* a. **El tráfico generado por los datos del computador A es mejor que el del computador B, en general**
 
 * b. En el computador A no hay accesos a memoria
 
@@ -62,7 +62,7 @@
 
 ### 7.En el procesador A de 32 bits se almacena la palabra 0x3AFEBACA a partir de la posición de memoria 0x2301. Este procesador permite el acceso a direcciones de memoria no alineadas
 
-* a. Si el procesador tiene ordenación "little-endian" se almacena el byte 0xCA en la dirección 0x2301
+* a. **Si el procesador tiene ordenación "little-endian" se almacena el byte 0xCA en la dirección 0x2301**
 
 * b. Se produce un error de alineamiento
 
@@ -74,7 +74,7 @@
 
 * a. En el modo de direccionamiento a registro el operando está en la dirección de memoria indicada por un registro
 
-* b. Si una instrucción usa el modo de direccionamiento inmediato significa que alguno de sus operandos está en la propia instrucción
+* b. **Si una instrucción usa el modo de direccionamiento inmediato significa que alguno de sus operandos está en la propia instrucción**
 
 * c. Los procesadores RISC-V no tienen el modo de direccionamiento indirecto con desplazamiento
 
@@ -86,7 +86,7 @@
 
 * b. El retardo secuencial es de 0
 
-* c. Para calcular esta frecuencia se necesita conocer el retardo de su parte combinacional y secuencial
+* c. **Para calcular esta frecuencia se necesita conocer el retardo de su parte combinacional y secuencial**
 
 * d. El retardo combinacional será de 10ms
 
@@ -98,4 +98,4 @@
 
 * c. beq x5,x6,4
 
-* d. ld x1, 0x100(x2)
+* d. **ld x1, 0x100(x2)**
