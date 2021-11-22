@@ -4,11 +4,13 @@ Estudia los ejemplos presentados en esta sesión. Compréndelos muy bien. Modif�
 Escribir un programa que pida al usuario un número entero y que imprima por pantalla su carácter ASCII correspondiente. NOTA: Para que sea un caraćter ASCII visible, el entero deberá estar comprendido entre 33 y 126
 
 Su funcionamiento se muestra en esta animación
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej01-1.gif)
 
 # Ejercicio 2
 
 Escribe un programa que pida al usuario que introduzca un carácter y que imprima su código ASCII. Su funcionamiento se muestra en esta animación
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej02-1.gif)
 
 # Ejercicio 3
@@ -16,26 +18,31 @@ Escribe un programa que pida al usuario que introduzca un carácter y que imprim
 Escribir un programa que pida un carácter al usuario y lo convierta a su número correspondiente. El carácter debe ser un dígito '0'-'9'. Si el usuario introduce un carácter diferente, se imprimirá un mensaje de error y se volverá a pedir otro carácter
 
 Una vez que se ha introducido un carácter correcto, se convierte al número entero que representa y se imprime en la consola
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej03-1.gif)
 
 # Ejercicio 4
 
 Escribir un programa para realizar la conversión de una cadena de 2 caracteres en un número. Esta cadena se pide al usuario. NO se realizará comprobación de errores. Daremos por supuesto que los caracteres introducidos por el usuario son correctos. El resultado de la conversión se imprime en la consola. Usar la fórmula num = (d1 - 48) * 10 + (d0 - 48), donde d1 es el primer carácter de la cadena y d0 el segundo
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej04-1.gif)
 
 # Ejercicio 5
 
 Escribir un programa para pedir al usuario una cadena de como máximo 10 caracteres y convertirla a un número entero. NO se realizará una comprobación de errores. Debes implementar el algoritmo descrito en este apartado. En esta animación se muestra su funcionamiento
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej05-1.gif)
 
 # Ejercicio 6
 
 Modificar el programa del ejercicio anterior para que el usuario pueda introducir también números negativos como cadenas, usando el carácter '-' al comienzo, y que se convierta la cadena correctamente al número positivo o negativo que le corresponda. NO se realizará una comprobación de errores. Se dará por sentado que el número introducido por el usuario es correcto (y que no tiene caracteres extraños)
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej06-1.gif)
 
 # Ejercicio 7
 
 Escribe un programa que pida una cadena al usuario y que se almacene al comienzo del segmento de datos. Luego el programa la copiará a otra posición de memoria. Finalmente imprimirá la cadena copia en la consola
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej07-1.gif)
 
 # Ejercicio 8
@@ -43,6 +50,7 @@ Escribe un programa que pida una cadena al usuario y que se almacene al comienzo
 Escribe un programa que pida una cadena al usuario, la cifre y la imprima. El cifrado consistirá en sumar una constante K a cada uno de los caracteres de la cadena
 
 En esta animación se muestra en funcionamiento, para un cifrado con K=5
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej08-1.gif)
 
 # Ejercicio 9
@@ -50,6 +58,7 @@ En esta animación se muestra en funcionamiento, para un cifrado con K=5
 Escribe un programa que pida una cadena al usuario y los caracteres que estén en minúsculas los pase a Mayúsculas. Sólo los caracteres 'a' - 'z' se pasan a mayúsculas, el resto se dejan igual
 
 Este es un ejemplo de funcionamiento:
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej09-1.gif)
 
 # Ejercicio 10
@@ -57,4 +66,5 @@ Este es un ejemplo de funcionamiento:
 Escribe un programa que pida al usuario una cadena y la modifique para ponerla del revés. Deberá imprimir la cadena invertida
 
 En esta animación se muestra un ejemplo de funcionamiento
+
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/Ej10-1.gif)
