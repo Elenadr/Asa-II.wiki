@@ -12,7 +12,6 @@
 * [S6 - Electrónica](https://github.com/Elenadr/Asa-II/wiki/S6:-Nivel-de-Electr%C3%B3nica-Digital)
 * [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
 * [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
-* [S11 - Segmentación y rendimiento](https://github.com/Elenadr/Asa-II/wiki/S11:-Segmentaci%C3%B3n-y-rendimiento)
 * [S10 - Multiciclo](https://github.com/Elenadr/Asa-II/wiki/S10:-Procesador-NanoRISC-V-Multiciclo)
 ## Sesiones práctica
 * [L1-P1 - Rars](https://github.com/Elenadr/Asa-II/wiki/L1---Pr%C3%A1ctica-1) 
