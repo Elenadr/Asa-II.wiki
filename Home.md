@@ -23,7 +23,7 @@ Welcome to the Asa-II wiki!
 * [L6: Prác 2-3: Cadenas](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
 # Episodio II
 ## Episodio II de Sesiones de teoría
-* [S11 - Segmentación y rendimiento](https://github.com/Elenadr/Asa-II/wiki/S11:-Segmentaci%C3%B3n-y-rendimiento)
+* S11 - Segmentación y rendimiento -> No hay ejercicios en esta sesión, es puramente teórica.
 
 ## Episodio II de Sesiones de Laborarorio
 * [L7-P3 - Bucles y saltos](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3)
