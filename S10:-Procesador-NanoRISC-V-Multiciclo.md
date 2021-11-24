@@ -1,1 +1,0 @@
-S10: Procesador NanoRISC-V Multiciclo
