@@ -37,8 +37,12 @@ Dos cores me duplican la velocidad, pero no me aceleran el programa, porque cada
 ### Problemas del procesador monociclo
 En este caso, duplicar core, significa duplica el hardware. Esto es muy poco eficiente.
 
-## Segmentación en el Procesador monociclo
+## Segmentación en el Procesador 
 La clave para porder segmentarlo es dividirlo en tramos de igual tiempo. Voy a diseñar una líne ade producción donde cada una de las etapas va a ser de 200 ps, porque en el cuadr de informacion que me han dado la instrucción más crítica tarda 200.
 |Ins|Fetch|Decodif	|Ejecucion|Acceso memo|Write B|
 |--|--|--|--|--|--|
 |I1|200|200|200|200|200|
+Cuando I1, está ejecutando entera, tenemos el pipeline lleno, tenemos máximo rendimiento.
+La primera instrucción tarda 1ns
+Apartir de la primera, vamos a ejecutar una instrucción cada 200 ps.
+Esto da un rendimiento, muy bueno. Sin replicar hardware, hemos optimizado muchisimo el procesador. Lo unico que me pide el procesador es más energía.
