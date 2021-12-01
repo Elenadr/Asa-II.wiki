@@ -18,3 +18,27 @@ Código ASCII asociado a caracteres del '0' al '9'
 |'7' 	|55 	|0x37|
 |'8' 	|56 	|0x38|
 |'9' 	|57 	|0x39|
+
+# Segmentación -> S11
+
+## Modo de ejecución 
+
+* Fetch -> Lectura de la instrucción (memoria de código)
+* Decodificación -> Lectura del banco de registro
+* Ejecución -> ALU
+* Acceso a memoria -> sólo accede load en los RISC-V. Lectura de la memoria de datos.
+* Write-Back -> Tiempos de escritura en registros y memoria
+
+## Paralelismo en Procesador monociclo
+
+Para meter paralelismo en un procesador, duplicamos el core.  Que es un elemento que nos permite ejecutar una instrusción, tarde el tiempo que tarde.
+Dos cores me duplican la velocidad, pero no me aceleran el programa, porque cada core esta ejecutando un programa. Esto permite tener más programas en paralelo funcionando.
+
+### Problemas del procesador monociclo
+En este caso, duplicar core, significa duplica el hardware. Esto es muy poco eficiente.
+
+## Segmentación en el Procesador monociclo
+La clave para porder segmentarlo es dividirlo en tramos de igual tiempo. Voy a diseñar una líne ade producción donde cada una de las etapas va a ser de 200 ps, porque en el cuadr de informacion que me han dado la instrucción más crítica tarda 200.
+|Ins|Fetch|Decodif	|Ejecucion|Acceso memo|Write B|
+|--|--|--|--|--|--|
+|I1|200|200|200|200|200|
