@@ -310,6 +310,44 @@ Escribir un programa principal que pida al usuario un número entero y llame a l
 Esta es una animación del funcionamiento
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej04-1.gif)
 
+* MainEjercicio4
+```assembly
+#-- Programa principal 
+	.include "servicios.s"
+	.text
+	
+	
+	
+	
+	#-- Pedir un número de usuario
+	
+	#-- Llama a la función print int(num)
+	li a0, 5
+	jal print_int
+	
+	#-- Punto salida
+	li a7, EXIT
+	ecall
+```
+* Funcion print_int
+``` assembly
+#-- Función print_int(num)
+#-- Entrada: a0 -> numero entero a iprimir
+#-- Salida: NINGUNO
+#---------------------
+
+	.globl print_int
+	.include "servicios.s"
+	
+	.text
+	
+print_int:
+	# FUNCIÓN HOJA
+	# IMprimir el numero entero
+
+
+	ret
+```
 # Ejercicio 5
 
 Ampliar el ejemplo anterior. La función print_int() debe imprimir un carácter '\n' al final. El programa pricipal debe invocar a la función operar(num) en vez de print_int() (el resto es igual). La subrutina operar() tiene como parámetro de entrada un número entero y no devuelve nada. Debe imprimir el valor del número entero pasado, llamando a print_int(), luego debe multiplicar este número por dos, llamando a la función mult2(), y finalmente debe volver a imprimir el número original llamando otra vez a print_int()
