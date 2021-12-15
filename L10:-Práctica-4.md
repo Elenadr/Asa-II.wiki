@@ -1,8 +1,8 @@
 Nos acercamos al final del laboratorio. En el examen tendréis que hacer programas desde cero que tengan subrutinas de varios niveles, pila y habrá que preservar registros. Para entenderlo bien es necesario practicar. Mucho. Haz los ejercicios. Cuantos más mejor
 # Ejercicio 1
+1. Dentro de un programa principal se tiene el siguiente fragmento de código
 
-    Dentro de un programa principal se tiene el siguiente fragmento de código
-
+``` assembly
 #....
 
 li s0, 30
@@ -13,12 +13,14 @@ mv a0, s0
 mv a1, t0
 
 #....
+```
+* ¿Cuanto valor a0?
+30
+* ¿Cuanto vale a1?
+Indefinido.
 
-    ¿Cuanto valor a0?
-    ¿Cuanto vale a1?
-
-    Este fragmento de programa principal llama a la función print_int(num), que imprime en la connsola el número entero pasado como parámetro y no retorna ningún valor. ¿Es correcto? ¿Qué numeros se imprimen en la consola?
-
+2. Este fragmento de programa principal llama a la función print_int(num), que imprime en la connsola el número entero pasado como parámetro y no retorna ningún valor. ¿Es correcto? ¿Qué numeros se imprimen en la consola?
+``` assembly
 #....
 
 li a0, 5
@@ -26,9 +28,22 @@ jal print_int
 
 jal print_int 
 #.....
+```
+No es correcto. La segunda llamada a jal. tiene a0 un valor indefinido.
+Para solucionarlo, proponemos el siguiente código.
+``` assembly
+#....
 
-    Este es un fragmento de código de un programa principal. ¿Cual es el valor del registro t0 al ejecutarse?
+li a0, 5
+jal print_int
 
+li a0, 5
+jal print_int 
+#.....
+```
+
+3. Este es un fragmento de código de un programa principal. ¿Cual es el valor del registro t0 al ejecutarse?
+``` assembly
 li t0, 5
 li s0, 25
 jal tarea1
@@ -39,19 +54,22 @@ jal tarea2
 
 addi s2, s1, 1
 mv t0, s0
+```
+t0 vale, lo que valga s0, 25.
 
-    La función tarea1() no tiene ningún parámetro de entrada, ni retorna ningún valor. Este es un fragmento de código de su implementacion
-
+4. La función tarea1() no tiene ningún parámetro de entrada, ni retorna ningún valor. Este es un fragmento de código de su implementacion
+```assembly
 # -- Punto de entrada
 tarea1: 
    mv t1, s0
 
 #.....aquí habría más código...
-
+```
 ¿Se está violando el convenio de uso de registros?
+Sí, se está violando el convenio. No le puedo pasr información a la función por el parámetro s0.
 
-    La función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad. Este es un fragmento de su implementación. ¿Es correcto?
-
+5. La función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad. Este es un fragmento de su implementación. ¿Es correcto?
+```assembly
 #-- Punto de entrada
 inc: 
 
@@ -64,9 +82,11 @@ inc:
      #-- Devolver el valor incrementado por a0
      mv a0, s0
      ret
+```
+La línea mv s0, a0, está violando el convenio.
 
-    Este es el un fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1. ¿Es correcto?
-
+6. Este es el un fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1. ¿Es correcto?
+```assembly
 #-- Punto de entrada
 par:  
 
@@ -81,13 +101,14 @@ par:
     #-- devolver codigo de retorno (que está en t0)
     mv a0, t0
     ret
+```
+Al llamar al mensaje par, perdemos los regstros temporales. Luego no es correcto, estamos devolviendo un valor indefinido.
 
 # Ejercicio 2
 
-En los siguientes fragmentos de código se está violando alguno de los convenios. Escribir el código necesario para solucionarlo, de forma que se cumplan las normas de la ABI RISCV
-
-    Fragmento de código dentro de un programa principal
-
+1. En los siguientes fragmentos de código se está violando alguno de los convenios. Escribir el código necesario para solucionarlo,  e forma que se cumplan las normas de la ABI RISCV
+Fragmento de código dentro de un programa principal
+```assembly
 #....
 
 li s0, 30
@@ -98,9 +119,9 @@ mv a0, s0
 mv a1, t0
 
 #....
-
-    Este fragmento de programa principal. La función print_int(num) tiene un parámetro de entrada y ninguno de salida
-
+```
+2. Este fragmento de programa principal. La función print_int(num) tiene un parámetro de entrada y ninguno de salida
+```assembly
 #....
 
 li a0, 5
@@ -108,9 +129,9 @@ jal print_int
 
 jal print_int 
 #.....
-
-    Fragmento de la función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad
-
+```
+3.Fragmento de la función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad
+```assembly
 #-- Punto de entrada
 inc: 
 
@@ -123,9 +144,9 @@ inc:
      #-- Devolver el valor incrementado por a0
      mv a0, s0
      ret
-
-    Fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1
-
+```
+4. Fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1
+```assembly
 #-- Punto de entrada
 par:  
 
@@ -140,11 +161,12 @@ par:
     #-- devolver codigo de retorno (que está en t0)
     mv a0, t0
     ret
+```
 
 # Ejercicio 3
 
 En un fichero tenemos este programa principal, que imprime un mensaje en la consola, llama a la función tarea1() y termina
-
+```assembly
 #-- Programa principal
 
 	.include "servicios.asm"
@@ -171,7 +193,7 @@ msg:	.string "Programa principal\n"
 	#-- Terminar
 	li a7, EXIT
 	ecall
-
+``` 
 La función tarea1() se encuentra en otro fichero:
 
 #---------------------------------
