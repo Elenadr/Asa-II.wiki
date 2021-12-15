@@ -227,22 +227,95 @@ tarea1:
 	ret
 ```
 El ejecutar el programa principal, se obtiene esto en la consola:
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej03-02.png)
 
 Modificar la función tarea1() para que imprima el mensaje, llame a la función tarea2(), definida en otro fichero separado, imprima de nuevo el mensaje y termine. La función tarea2() imprime el mensaje " Tarea2" y termina
 
 Al ejecutar el nuevo programa, la salida por consola debe ser como esta:
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej03-01.png)
+
+* Tarea 1
+```assembly
+#---------------------------------
+#-- Subrutina Tarea 1
+#-- ENTRADAS: Ninguna
+#-- SALIDAS: Ninguna
+#---------------------------------
+
+	#-- Punto de entrada
+	.globl tarea1
+	
+	.include "servicios.s"
+
+	.data
+msg:	.string "  Tarea 1\n" 	
+			
+	.text
+	
+	
+#-------- Punto de entrada
+tarea1:
+
+	#-- Es una función intermedia
+	#-- Es una funcion que llama a orra funcion
+	addi sp,sp,-16
+	#-- Guardar direccion de retorno
+	sw ra, 12(sp)
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- LLamar a la funcion tarea 2 
+	jal tarea2
+	
+	#-- IMprimir el mensaje de nuevo
+		#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	#-- Recuperar direccion de retorno
+	lw ra,12(sp)
+	#-- Liberar la pila
+	addi sp,sp,16
+	
+			
+#------- Punto de salida
+	ret
+```
+* Tarea 2
+```assembly
+#-- Función tarea 2
+#-- Entrada: NINGUNO
+#-- Salida: NINGUNO
+#---------------
+	.globl tarea2
+	.include "servicios.s"
+	.data
+msg:	.string "  Tarea 2\n" 	
+	.text
+tarea2:
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	#-- Punto salida
+	ret
+```
 
 # Ejercicio 4
 
 Escribir un programa principal que pida al usuario un número entero y llame a la función print_int(num) que imprime este número precedido por la cadena "-->". La función print_int tiene como parámetro de entrada el número entero y no devuelve nada. Tanto el programa principal como la función print_int() deben estar en archivos separadados
 
 Esta es una animación del funcionamiento
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej04-1.gif)
 
 # Ejercicio 5
 
 Ampliar el ejemplo anterior. La función print_int() debe imprimir un carácter '\n' al final. El programa pricipal debe invocar a la función operar(num) en vez de print_int() (el resto es igual). La subrutina operar() tiene como parámetro de entrada un número entero y no devuelve nada. Debe imprimir el valor del número entero pasado, llamando a print_int(), luego debe multiplicar este número por dos, llamando a la función mult2(), y finalmente debe volver a imprimir el número original llamando otra vez a print_int()
 
 En esta animación se muestra el fucionamiento:
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/EJ05-1.gif)
 
 La función mult2(num) tiene como parámetro de entrada el número que se quiere multiplicar por dos. Como salida, devuelve por a0 el número multplicado por dos
 # Ejercicio 6
@@ -254,12 +327,15 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
     La función operar(x,y) tiene los mismos argumentos que print_vec. Imprime en la consola el vector original (x,y), llamando a print_vec y otro debajo con las componentes incrementadas en una unidad (x+1, y+1) (también llamando a print_vec)
 
     El programa principal pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej06-1.gif)
 
 # Ejercicio 7
 
 Ampliar el programa anterior para que la función operar(x,y,incx,incy) admita ahora 4 argumentos: las coordenas x,y y los incrementos de x y de y. En vez de imprimirse el vector incrementado en una unidad cada componente, debe imprimir (x,y, x+incx, y+incy)
 
 El programa principal llamará a la función operar(x,y,10,100), usando los valores constantes 10 y 100 para el incremento de la x y la y respectivamente
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej07-1.gif)
 
 # Ejercicio 8
 
@@ -271,6 +347,8 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
 
     El programa principal pide al usuario que introduzca el carácter, la anchura y la altura. Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
 
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej08-1.gif)
+
 # Ejercicio 9
 
 Escribe el siguiente programa, formado por dos ficheros independientes: el programa principal y la función concat(pcad1, pcad2)
@@ -278,6 +356,8 @@ Escribe el siguiente programa, formado por dos ficheros independientes: el progr
     La función concat(pcad1, pcad2) tiene dos argumentos de entrada: son punteros a dos cadenas. No tiene ningún parámetro de salida. La cadena 2 se copia al final de la cadena 1 (los caracteres '\n' y '\0' del cadena 1 se aliminan, sobreescribiendo encima los de la cadena 2) de forma que la cadena 1 es ahora una única cadena, formada mediante la concatenación de la primera con la segunda
 
     El programa principal pide al usuario una cadena, luego un prefijo y finalmente un sufijo. Mediante llamadas a la función concat() debe construir una cadena formada por el prefijo-cadena-sufijo. Esta cadena se imprimirá en la consola
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej09-1.gif)
 
 # Ejercicio 10
 
@@ -288,4 +368,6 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
     La función descifrar(pcad, k) tiene los mismos parámetros que la función cifrar() pero realiza el descifrado. Está implementanda llamando a la función de cifrar pero con la clave -k (la clave cambiada de signo)
 
     El programa principal pide al usuario que introduzca una cadena inicial y la clave. Imprime primero la cadena sin cifrar. Luego llama a cifrar() y la imprime cifrada. Después llama a descifrar() y la imprime descifrada. Finalmente termina
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej10-1.gif)
 
