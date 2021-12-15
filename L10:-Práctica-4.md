@@ -195,7 +195,7 @@ msg:	.string "Programa principal\n"
 	ecall
 ``` 
 La función tarea1() se encuentra en otro fichero:
-
+```assembly
 #---------------------------------
 #-- Subrutina Tarea 1
 #-- ENTRADAS: Ninguna
@@ -225,7 +225,7 @@ tarea1:
 			
 #------- Punto de salida
 	ret
-
+```
 El ejecutar el programa principal, se obtiene esto en la consola:
 
 Modificar la función tarea1() para que imprima el mensaje, llame a la función tarea2(), definida en otro fichero separado, imprima de nuevo el mensaje y termine. La función tarea2() imprime el mensaje " Tarea2" y termina
