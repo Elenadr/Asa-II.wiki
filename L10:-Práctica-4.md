@@ -314,20 +314,32 @@ Esta es una animación del funcionamiento
 ```assembly
 #-- Programa principal 
 	.include "servicios.s"
+	.data
+msg:	.string "Introduce un numero: "
+
 	.text
+	# IMprimir msg
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
 	
+	
+	li a7, READ_INT
+	ecall
+	#eN A0 ESTÁ eñ num pedodp r eñ user
 	
 	
 	
 	#-- Pedir un número de usuario
 	
 	#-- Llama a la función print int(num)
-	li a0, 5
-	jal print_int
+	#li a0, 5
+	jal print_int #-- Print int (5)
 	
 	#-- Punto salida
 	li a7, EXIT
 	ecall
+
 ```
 * Funcion print_int
 ``` assembly
@@ -339,14 +351,30 @@ Esta es una animación del funcionamiento
 	.globl print_int
 	.include "servicios.s"
 	
+	.data
+msg:	.string "--> "
 	.text
+	
 	
 print_int:
 	# FUNCIÓN HOJA
+	#No tiene que llamar a ninguna otra
+	
+	mv t0,a0
+	
 	# IMprimir el numero entero
-
-
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	mv a0,t0
+	li a7, PRINT_INT
+	ecall
+	
+	
+	#Punto de salida
 	ret
+
 ```
 # Ejercicio 5
 
@@ -356,6 +384,145 @@ En esta animación se muestra el fucionamiento:
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/EJ05-1.gif)
 
 La función mult2(num) tiene como parámetro de entrada el número que se quiere multiplicar por dos. Como salida, devuelve por a0 el número multplicado por dos
+
+* main_5.s
+``` assembly
+#-- Programa principal 
+	.include "servicios.s"
+	.data
+msg:	.string "Introduce un numero: "
+
+	.text
+	# IMprimir msg
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	
+	li a7, READ_INT
+	ecall
+	#eN A0 ESTÁ eñ num pedodp r eñ user
+	
+	
+	
+	#-- Pedir un número de usuario
+	
+	#-- Llama a operar
+	jal operar #-- Print int (5)
+	
+	#-- Punto salida
+	li a7, EXIT
+	ecall
+```
+* Print_int.s
+``` assembly
+#-- Función print_int(num)
+#-- Entrada: a0 -> numero entero a iprimir
+#-- Salida: NINGUNO
+#---------------------
+
+	.globl print_int
+	.include "servicios.s"
+	
+	.data
+msg:	.string "--> "
+	.text
+	
+	
+print_int:
+	# FUNCIÓN HOJA
+	#No tiene que llamar a ninguna otra
+	
+	mv t0,a0
+	
+	# IMprimir el numero entero
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	mv a0,t0
+	li a7, PRINT_INT
+	ecall
+	
+	#Imprimir un \n
+	li a0, '\n'
+	li a7,PRINT_CHAR
+	ecall
+	#Punto de salida
+	ret
+
+```
+* operar.s
+``` assembly
+## FUncion operar
+##-- UN parametro de entrada
+## ENTRADA -> Un numeor de entero
+# -- SALIDA -> ninguna
+#----------------------------------
+
+
+	.globl operar
+	.include "servicios.s"
+	
+	.text
+	
+	
+operar:
+
+
+
+	#-- FUNICON INTERMEDIA
+	#-- Es una funcion que llama a otra función
+	# Crear la pila
+	addi sp, sp, -16
+	# Guardar la direccion de retorno
+	sw ra,12(sp)
+	#-- a0: num
+	#-- Fuardamos en la pila num 
+	sw a0, 0(sp) 
+	# Imptimit num llamando a print_int(num)
+	jal print_int
+	#-- a0 lo hemos perdidoooo
+		
+	#-- Multiplicar num * 2 func_mult2_
+	lw a0,0(sp)
+	jal mult2
+	
+	jal print_int
+	#-- Volver a imprimir  num
+	lw a0,0(sp)
+	jal print_int
+	#--Recuperar dir retorno
+	lw ra,12(sp)
+	# Crear la pila
+	addi sp, sp, 16
+	# PUnto de salitda
+	ret
+```
+* func_mult.s
+``` assembly
+## FUncion mult2
+##-- UN parametro de entrada
+## ENTRADA -> NUmeor a mult por 2
+# -- SALIDA -> El numero numero * 2
+#----------------------------------
+
+
+	.globl mult2
+	.include "servicios.s"
+	
+	.text
+	
+	
+mult2:
+	 #-- FUncion hija
+	 
+	 li t0,2
+	 mul a0,a0,t0
+	
+	# PUnto de salitda
+	ret
+```
 # Ejercicio 6
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función operar() y la función print_vec()
