@@ -32,7 +32,3 @@ Welcome to the Asa-II wiki!
 * [L8-P3 - Cadenas II](https://github.com/Elenadr/Asa-II/wiki/L8:-Pr%C3%A1ctica-3)
 * [L9-P4 - Subrut. Nivel 1](https://github.com/Elenadr/Asa-II/wiki/L9:-Pr%C3%A1ctica-4)
 * [L10-P4 - La Pila](https://github.com/Elenadr/Asa-II/wiki/L10:-Pr%C3%A1ctica-4)
-* [L11-P4 - Recursividad](https://github.com/Elenadr/Asa-II/wiki/L11:-Pract-4-3:-Recursividad)
-
-
-
