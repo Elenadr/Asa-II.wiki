@@ -6,15 +6,13 @@ Se tiene un programa de prueba para un procesador Risc-V formado por una única 
 li x5,5
 
 Se dispone de los siguientes computadores:
-
-    Computador A: Risc-V monociclo. Frecuencia: 1Ghz
-    Computador B: Risc-V segmentando. 5 etapas. Frecuencia: 3Ghz
+Computador A: Risc-V monociclo. Frecuencia: 1Ghz
+Computador B: Risc-V segmentando. 5 etapas. Frecuencia: 3Ghz
 
 Se pide:
-
-    a) Calcular el tiempo que tarda el computador A en ejecutar el programa de pruebas
-    b) Calcular el tiempo que tarda el computador B en ejecutar el programa de pruebas
-    c) Calcular el rendimiento relativo. Usando sólo ese programa de pruebas, ¿Qué computador ofrece mejor rendimiento?
+* a) Calcular el tiempo que tarda el computador A en ejecutar el programa de pruebas
+* b) Calcular el tiempo que tarda el computador B en ejecutar el programa de pruebas
+* c) Calcular el rendimiento relativo. Usando sólo ese programa de pruebas, ¿Qué computador ofrece mejor rendimiento?
 
 # Ejercicio 2
 
@@ -24,10 +22,9 @@ li x5,5
 li x6,6
 
 Se pide:
-
-    a) Calcular el tiempo que tarda el computador A en ejecutar el programa de pruebas
-    b) Calcular el tiempo que tarda el computador B en ejecutar el programa de pruebas
-    c) Calcular el rendimiento relativo. Usando sólo ese programa de pruebas, ¿Qué computador ofrece mejor rendimiento?
+* a) Calcular el tiempo que tarda el computador A en ejecutar el programa de pruebas
+* b) Calcular el tiempo que tarda el computador B en ejecutar el programa de pruebas
+* c) Calcular el rendimiento relativo. Usando sólo ese programa de pruebas, ¿Qué computador ofrece mejor rendimiento?
 
 # Ejercicio 3
 
