@@ -25,7 +25,7 @@ Welcome to the Asa-II wiki!
 # Episodio II
 ## Episodio II de Sesiones de teoría
 * S11 - Segmentación y rendimiento -> No hay ejercicios en esta sesión, es puramente teórica.
-* S12 - Nano-RISC-V segmentado
+* [S12 - Nano-RISC-V segmentado](https://github.com/Elenadr/Asa-II/wiki/S12:-Nano-RISC-V-segmentado)
 
 ## Episodio II de Sesiones de Laborarorio
 * [L7-P3 - Bucles y saltos](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3)
