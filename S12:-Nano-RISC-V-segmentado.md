@@ -2,9 +2,9 @@ Ejercicios para practicar y asimilar los conceptos más importantes
 # Ejercicio 1
 
 Se tiene un programa de prueba para un procesador Risc-V formado por una única instrucción:
-
+``` assembly
 li x5,5
-
+```
 Se dispone de los siguientes computadores:
 Computador A: Risc-V monociclo. Frecuencia: 1Ghz
 Computador B: Risc-V segmentando. 5 etapas. Frecuencia: 3Ghz
@@ -17,10 +17,10 @@ Se pide:
 # Ejercicio 2
 
 Seguimos usando los mismos computadores A y B anteriores. Pero ahora tenemos un programa de prueba formado por 2 instrucciones:
-
+``` assembly
 li x5,5
 li x6,6
-
+``` 
 Se pide:
 * a) Calcular el tiempo que tarda el computador A en ejecutar el programa de pruebas
 * b) Calcular el tiempo que tarda el computador B en ejecutar el programa de pruebas
@@ -34,7 +34,7 @@ Disponemos de 3 computadores, A, B y C, con las siguientes características:
 * Computador C: RISC-V segmentado en 5 etapas. CON adelantamiento de datos. Frecuencia de 3Ghz
 
 Tenemos el siguiente programa de pruebas formado por 2 instruciones:
-```
+```assembly
 li x5,5
 mv x6,x5
 ```
@@ -49,7 +49,7 @@ Se pide
 # Ejercicio 4
 
 Disponemos de los mismos computadores A,B y C del apartado anterior, y del mismo ensamblador. Pero ahora el programa de pruebas es el siguiente:
-```
+```assembly
 ld x5,0(x0)
 mv x6,x5
 ```
