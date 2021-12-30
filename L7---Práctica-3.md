@@ -630,6 +630,38 @@ Alguien ha escrito un programa en el simulador RARs, que al ensamblarlo produce 
 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L07/Ej10-1.png)
 1. La primera instrucción es un salto. ¿A qué dirección se realiza este salto?
+En las instrucciones de salto del RISCV, el último argumento indica la dirección relativa de la instrucción destino, pero expresado en "medias palabras". Nos está indicando que el salto se realizará 10 medias-palabras hacia adelante. Es decir, 5 instrucciones hacia adelante. Como el jal está en la direcciónn 0x00400000, salta a la dirección 0x00400000 + 5 * 4 (5 palabras más adelante), que en hexadecimal es: 0x00400000 + 0x14 = 0x00400014
+Salta a la dirección 0x0040014
+
 2. ¿Cuál es, por tanto, la instrucción que se ejecuta tras el jal?
+La instrucción, por tanto, que se ejecutará después de jal será la que está en la dirección 0x00400014: addi x30, x0, 5
+
 3. ¿Cuál sería el código fuente del programa ensamblador que al ensamblarlo produce ese segmento de código?
+```assembly
+      jal x0, next         
+      addi x6,x0,1      
+      addi x7,x0,2      
+      addi x28,x0,3     
+      addi x29,x0,4
+next:     
+      addi x30,x0,5     
+      addi x17,x0,10    
+      ecall
+```
+Si usamos directamente la instrucciónn jal x0, 10, aunque se trata de una instrucción correcta del RISC-V, el ensamblador producirá un mensaje de error. Este ensamblador nos obliga a usar etiquetas, que es lo que los humanos entendemos
+
 4. Comprobar que el código es correcto, ensamblándolo y viendo que efectivamente el segmento de código generado es igual al mostrado en la imagen
+Como li es una pseudoinstruccion para inicilizar registros, que es equivalente a addi, el programa original también podría ser este otro. El segmento de código obtenido es exactamente igual
+
+```assembly
+.text
+
+      jal x0, next
+      li t1, 1
+      li t2, 2
+      li t3, 3
+      li t4, 4
+next:	li t5, 5
+      li a7, 10
+      ecall
+```
