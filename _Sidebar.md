@@ -14,6 +14,7 @@
 * [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
 * [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
 * [S10 - Multiciclo](https://github.com/Elenadr/Asa-II/wiki/S10:-Procesador-NanoRISC-V-Multiciclo)
+* [S11 - Segmetación](https://github.com/Elenadr/Asa-II/wiki/S11----Segmentaci%C3%B3n-y-rendimiento)
 * [S12 - Nano-RISC-V segmentado](https://github.com/Elenadr/Asa-II/wiki/S12:-Nano-RISC-V-segmentado)
 ## Sesiones práctica
 * [L1-P1 - Rars](https://github.com/Elenadr/Asa-II/wiki/L1---Pr%C3%A1ctica-1) 
