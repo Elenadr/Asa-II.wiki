@@ -28,4 +28,13 @@ El CPI será igual al número total de ciclos que tarda el programa de prueba di
 La primer instrucción tarda 5 ciclos, pero el resto de instrucciones (las 999 restantes) se ejecutan en un único ciclo de reloj. Esa es la magia de la segmentación. Por tanto el CPI = (5 + 999) / 1000 = 1004 / 1000 = 1.004 (que lo aproximamos por 1). CPI=1
 
 * d) ¿Cual es la mejora del rendimiento al pasar de la implementación monociclo a la segmentada?
+
+**Tmono = 1000/1.25 = 800ns**
+**Tseg = 1000/2.5 = 400ns**
+**n = Tmono/Tseg = 800/400 = 2**
+**La implementación segmentada es el doble de rápido que la monociclo.**
+
+
+//solución obijuan más engorrosa a mí gusto
+
 La mejora del rendimiento la calculamos aplicando la fórmula que ya conocemos: n = Tiempo monociclo/Tiempo segmentado. El tiempo que tarda el monociclo en ejecutar las 1000 instrucciones es de: Tmono = (1000 * CPImono) / Fmono = (1000 * 1) / 800ns. El tiempo que tarda el segmentado es de Tseg = (1000 * CPIseg) / Fseg = (1000 * 1) / 2.5 = 400ns. La mejora del rendimiento es de n = 2. La implementación segmentada es el doble de rápida que la versión monociclo
