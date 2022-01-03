@@ -50,7 +50,6 @@ iguales:
 	la a0, equal
 	li a7, PRINT_STRING
 	ecall
-	b fin
 
 #-- punto de salida	
 fin: 	
@@ -104,8 +103,6 @@ diferentes:
 	la a0, difer
 	li a7, PRINT_STRING
 	ecall
-	b fin
-
 #-- punto de salida	
 fin: 	
 	li a7, EXIT
