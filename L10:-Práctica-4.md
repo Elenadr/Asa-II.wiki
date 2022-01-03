@@ -527,13 +527,171 @@ mult2:
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función operar() y la función print_vec()
 
-    La función print_vect(x,y) tiene dos argumentos de entrada que son números enteros: la coordenada x y la coordenada y. No tiene ningún parámetro de salida. Se imprime en la consola el vector de esta forma: "(x,y)"
+La función print_vect(x,y) tiene dos argumentos de entrada que son números enteros: la coordenada x y la coordenada y. No tiene ningún parámetro de salida. Se imprime en la consola el vector de esta forma: "(x,y)"
+La función operar(x,y) tiene los mismos argumentos que print_vec. Imprime en la consola el vector original (x,y), llamando a print_vec y otro debajo con las componentes incrementadas en una unidad (x+1, y+1) (también llamando a print_vec)
+El programa principal pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
 
-    La función operar(x,y) tiene los mismos argumentos que print_vec. Imprime en la consola el vector original (x,y), llamando a print_vec y otro debajo con las componentes incrementadas en una unidad (x+1, y+1) (también llamando a print_vec)
-
-    El programa principal pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej06-1.gif)
 
+* main6.s
+
+```assembly
+#-- Programa principal
+#-- pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
+
+	 .data
+	 
+msg1:   .string "\nCoordenada x: "
+msg2:   .string "\nCoordenada x: "
+
+        .include "servicios.s"
+
+	.text
+	
+	#----- PROGRAMA PRINCIPAL ----------------
+	#-- Imprimir mensaje desde programa principal
+	la a0, msg1
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir coordenada x
+	li a7, READ_INT
+	ecall
+	
+	#-- Guardar cordenada x en s0
+	mv s0, a0
+
+	#-- Imprimir mensaje desde coordenada y
+	la a0, msg2
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir coordenada y
+	li a7, READ_INT
+	ecall
+	
+	#-- Guardar cordenada y en a1
+	mv a1, a0
+	mv a0, s0
+
+	jal operar
+	
+	#-- Terminar (Punto de salida)
+	li a7, EXIT
+	ecall
+	#-----------------------------------------
+```
+* printvec.s
+
+```assembly
+# -- SUBRUTINA 
+# -- print_vect(x,y)
+# -- La función print_vect(x,y) tiene dos argumentos de entrada que son números enteros: 
+# -- la coordenada x y la coordenada y. No tiene ningún parámetro de salida. Se imprime en la consola el vector de esta forma: "(x,y)"
+# -- Entradas:
+# -- 	a0:cOORDENADA x
+# -- 	a1:cOORDENADA y
+# -- Salidas:
+# --   Ninguna
+#------------------------------------------------------------------------------------------
+
+	.globl print_vect
+
+	.include "servicios.s"
+	
+	.text
+	
+print_vect:
+
+	addi sp, sp, -16
+	
+	#-- Necesitamos guardar a0 en la pila
+	sw a0, 0(sp)
+	
+	li a0, '('
+	li a7, PRINT_CHAR
+	ecall
+	
+	#-- Imprimir coordenada x
+	lw a0, 0(sp)
+	li a7, PRINT_INT
+	ecall
+	
+	#-- Imprimir la coma
+	li a0, ','
+	li a7, PRINT_CHAR
+	ecall
+	
+	#-- Imprimir coordenada y
+	mv a0, a1
+	li a7, PRINT_INT
+	ecall
+	
+	li a0, ')'
+	li a7, PRINT_CHAR
+	ecall
+	
+	li a0, '\n'
+	li a7, PRINT_CHAR
+	ecall
+	
+	addi sp, sp, 16	
+	ret
+	
+```
+* operar.s
+
+```assembly
+# -- SUBRUTINA 
+# -- operar(x,y)
+# -- tiene los mismos argumentos que print_vec. Imprime en la consola el vector original (x,y), llamando a print_vec 
+# --  otro debajo con las componentes incrementadas en una unidad (x+1, y+1) (también llamando a print_vec)
+# -- Entradas:
+# -- 	a0:cOORDENADA x
+# -- 	a1:cOORDENADA y
+# -- Salidas:
+# --   Ninguna
+#------------------------------------------------------------------------------------------
+
+	.globl operar
+
+	.include "servicios.s"
+	
+	.text
+	
+operar:	
+
+	#--- Crear pila
+	addi sp, sp, -16
+	
+	#-- Guardar direccion de retorno
+	sw ra, 12(sp)
+	
+	#-- Almacenar a0 y a1 en la pila
+	sw a0, 8(sp)
+	sw a1, 4(sp)
+
+	#-- Imprimir el vector (x,y)
+	jal print_vect
+	
+	#-- Recuperar x,y
+	lw a0, 8(sp)
+	lw a1, 4(sp)
+	
+	#-- Incrementar las coordenadas
+	addi a0, a0, 1
+	addi a1, a1, 1
+	
+	#-- Imprimir el vector incrementado (x+1, y+1)
+	jal print_vect
+
+	#-- Recuperar direccion de retorno
+	lw ra, 12(sp)
+
+	addi sp, sp, 16
+	ret
+
+```
 # Ejercicio 7
 
 Ampliar el programa anterior para que la función operar(x,y,incx,incy) admita ahora 4 argumentos: las coordenas x,y y los incrementos de x y de y. En vez de imprimirse el vector incrementado en una unidad cada componente, debe imprimir (x,y, x+incx, y+incy)
@@ -541,6 +699,117 @@ Ampliar el programa anterior para que la función operar(x,y,incx,incy) admita a
 El programa principal llamará a la función operar(x,y,10,100), usando los valores constantes 10 y 100 para el incremento de la x y la y respectivamente
 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej07-1.gif)
+* main7.s
+
+```assembly
+#-- Programa principal
+#-- pide al usuario que introduzca las coordenadas x,y y luego llama a la función operar()
+
+	 .data
+	 
+msg1:   .string "\nCoordenada x: "
+msg2:   .string "\nCoordenada x: "
+
+        .include "servicios.s"
+
+	.text
+	
+	#----- PROGRAMA PRINCIPAL ----------------
+	#-- Imprimir mensaje desde programa principal
+	la a0, msg1
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir coordenada x
+	li a7, READ_INT
+	ecall
+	
+	#-- Guardar cordenada x en s0
+	mv s0, a0
+
+	#-- Imprimir mensaje desde coordenada y
+	la a0, msg2
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir coordenada y
+	li a7, READ_INT
+	ecall
+	
+	#-- Guardar cordenada y en a1
+	mv a1, a0
+	mv a0, s0
+
+	#--- Llamar a la subrutina operar(x,y, 10, 100)
+	li a2, 10
+	li a3, 100
+	jal opera
+	
+	#-- Terminar (Punto de salida)
+	li a7, EXIT
+	ecall
+	#-----------------------------------------
+
+```
+* opera.s
+
+```assembly
+# -- SUBRUTINA 
+# -- operar(x,y,xinc, yinc)
+#-- Imprimir el vector (x,y)
+#-- Imprimir el vector incrementado (x+xinc, y+yinc)
+# -- Entradas:
+# -- 	a0:cOORDENADA x
+# -- 	a1:cOORDENADA y
+# -- 	a2: Incremento de x
+# -- 	a3: Incremento de y
+# -- Salidas:
+# --   Ninguna
+#------------------------------------------------------------------------------------------
+
+	.globl opera
+
+	.include "servicios.s"
+	
+	.text
+	
+opera:	
+
+	#--- Crear pila
+	addi sp, sp, -32
+	
+	#-- Guardar direccion de retorno
+	sw ra, 28(sp)
+	
+	#-- Almacenar a0 y a1 en la pila
+	sw a0, 0(sp)
+	sw a1, 4(sp)
+	sw a2, 8(sp)
+	sw a3, 12(sp)
+
+	#-- Imprimir el vector (x,y)
+	jal print_vect
+	
+	#-- Recuperar x,y
+	lw a0, 0(sp)
+	lw a1, 4(sp)
+	lw a2, 8(sp)
+	lw a3, 12(sp)
+	
+	#-- Incrementar las coordenadas
+	add a0, a0, a2
+	add a1, a1, a3
+	
+	#-- Imprimir el vector incrementado (x+1, y+1)
+	jal print_vect
+
+	#-- Recuperar direccion de retorno
+	lw ra, 28(sp)
+
+	addi sp, sp, 32
+	ret
+
+```
 
 # Ejercicio 8
 
@@ -550,10 +819,169 @@ Escribe el siguiente programa, formado por tres ficheros independientes: el prog
 
     La función box(car, anch, alt) tiene tres argumentos de entrada: un carácter, la anchura y la altura. No tiene ningún parámetro de salida. Imprime un rectángulo en la consola formado por el carácter car, y con las dimensiones de altura y anchura indicadas en los parámetros
 
-    El programa principal pide al usuario que introduzca el carácter, la anchura y la altura. Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
+El programa principal pide al usuario que introduzca el carácter, la anchura y la altura. Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej08-1.gif)
+* main.s
 
+```assembly
+#-- Programa principal
+#-- pide al usuario que introduzca que introduzca el carácter, la anchura y la altura. 
+#-- Luego llama a box() co nestos parámetros para imprimir el rectángulo en la consola. Por último termina
+
+	 .data
+	 
+msg1:   .string "\nCaracter: "
+msg2:   .string "\nAnchura: "
+msg3:   .string "\nAltura: "
+
+        .include "servicios.s"
+
+	.text
+	
+	#----- PROGRAMA PRINCIPAL ----------------
+	#-- Imprimir mensaje desde programa principal
+	la a0, msg1
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir CARACTER
+	li a7, READ_CHAR
+	ecall
+	
+	#-- Guardar char en s0
+	mv s0, a0
+
+	#-- Pedir anchura
+	la a0, msg2
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Pedir anchura
+	li a7, READ_INT
+	ecall
+	
+#-- Guardar altura en a2
+	mv s1, a0
+	
+	#-- Pedir altira
+	la a0, msg3
+	li a7, PRINT_STRING
+	ecall
+	
+	li a7, READ_INT
+	ecall
+	#-- Guardar altura en a2
+	mv a2, a0
+	
+	#--- Llamar a la subrutina box(car, anch, alt)
+	mv a0, s0
+	mv a1, s1
+	#--- Llamar a la subrutina box
+	jal box
+	
+	#-- Terminar (Punto de salida)
+	li a7, EXIT
+	ecall
+	#--------------------------------------
+```
+* box.s
+
+```assembly
+# -- SUBRUTINA 
+# -- box(car,anch,alt)
+# -- Entradas:
+# -- 	a0: car
+# -- 	a1: anch
+# --    a2: alt
+# -- Salidas:
+# --   Ninguna
+#------------------------------------------------------------------------------------------
+
+	.globl box
+
+	.include "servicios.s"
+	
+	.text
+	
+box:
+
+	addi sp, sp, -16
+	
+	#-- Guardar direccion de retorno
+	sw ra, 12(sp)
+	
+	#-- Almacenar a0 y a1, a2 en la pila
+	sw a0, 0(sp)
+	sw a1, 4(sp)
+
+	#-- Necesitamos guardar a0 en la pila
+	sw s0, 8(sp)
+	mv s0, a2
+bucle:
+	#--- Si quedan 0 lineas por imprimir--> terminar	
+	beq s0, zero, fin
+	
+	#-- Recuperar parametros de la pila
+	lw a0, 0(sp) #-- Caracter
+	lw a1, 4(sp) #-- Anchura
+	
+	#-- Imprimir una linea
+	jal line
+	
+	#-- Queda un linea menos por imprimir
+	addi s0, s0, -1
+	
+	#-- Siguiente linea
+	b bucle
+fin:	
+	lw s0, 8(sp)
+	#-- Recuperar direccion de retorno
+	lw ra, 12(sp)
+	
+	addi sp, sp, 16	
+	ret
+	
+```
+* line.s
+
+```assembly
+# -- SUBRUTINA 
+# -- line(car,anch)
+# -- Se imprime una línea formada por el carácter car repetido anch veces
+# -- Entradas:
+# -- 	a0: catacyer
+# -- 	a1: entero
+# -- Salidas:
+# --   Ninguna
+#------------------------------------------------------------------------------------------
+
+	.globl line
+
+	.include "servicios.s"
+	
+	.text
+	
+line:
+bucle:	
+	# -- comprobación de fin
+	beq a1, t0, fin
+	
+	# -- Imprimir el caracter
+	li a7, PRINT_CHAR
+	ecall
+	
+	addi a1, a1, -1
+	
+	#-- fin bucle
+	b bucle
+	
+fin:	#-- Mprimir caracter de newline
+	li a0, '\n'
+	li a7, PRINT_CHAR
+	ecall
+	ret
+```
 # Ejercicio 9
 
 Escribe el siguiente programa, formado por dos ficheros independientes: el programa principal y la función concat(pcad1, pcad2)
