@@ -42,6 +42,7 @@ La clave para porder segmentarlo es dividirlo en tramos de igual tiempo. Voy a d
 |Ins|Fetch|Decodif	|Ejecucion|Acceso memo|Write B|
 |--|--|--|--|--|--|
 |I1|200|200|200|200|200|
+
 Cuando I1, está ejecutando entera, tenemos el pipeline lleno, tenemos máximo rendimiento.
 La primera instrucción tarda 1ns
 Apartir de la primera, vamos a ejecutar una instrucción cada 200 ps.
