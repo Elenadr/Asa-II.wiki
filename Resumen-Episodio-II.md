@@ -1,5 +1,5 @@
 # Indice
- * [Segmentación s11](segmentación---s11)
+ * [Segmentación s11](#segmentación---s11)
  * [Nano RISC-V Segmentado -> S12]()
  * [# Caracteres alfanuméricos: Tabla ASCII -> L8]()
 
