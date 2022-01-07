@@ -1,7 +1,7 @@
 # Indice
  * [Segmentación s11](#segmentación---s11)
  * [Nano RISC-V Segmentado -> S12](#nano-risc-v-segmentado---s12)
- * [Caracteres alfanuméricos: Tabla ASCII -> L8](#)
+ * [Caracteres alfanuméricos: Tabla ASCII -> L8](#caracteres-alfanuméricos-tabla-ascii---l8)
 
 # TEORÍA
 # Segmentación -> S11
@@ -125,3 +125,66 @@ Código ASCII asociado a caracteres del '0' al '9'
 |'7' 	|55 	|0x37|
 |'8' 	|56 	|0x38|
 |'9' 	|57 	|0x39|
+
+Tienen  \0 al final
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L08/conversion-01.png)
+
+### Manipulación de caracteres
+Los caracteres de una cadena se pueden modificar, para sustituirlos por otros, o encontrar su posición dentro de la cadena. En todos los casos necesitamos un puntero que contenga la dirección del primer carácter. Este puntero se va incrementando para leer los caracteres (bytes) uno a uno y realizar la operación requerida
+Así, si estamos usando el registro t0 como puntero, las operaciones que típicamente se realizan son:
+
+1. Inicialización: Asignar a t0 la dirección del primer caracter de la cadena
+``` la t0, etiqueta_cadena```
+
+2. Recorrer la cadena: Para pasar al siguiente carácter hay que incrementar el puntero en 1 byte
+```addi t0, t0, 1```
+
+3. Leer carácter: Para leer el carácter usamos load-byte (lb). Una vez leído en un registro ya podemos tomar decisiones con las instrucciones de salto condicional (beq, bne, bgt...)
+
+```lb t1, 0(t0)  #-- Leer el caracter en t1```
+
+4. Modificación del carácter: Para cambiar el carácter actual hay que hacer un store-byte (sb). Si en el registro t1 tenemos el nuevo carácter a escribir, usamos la instrucciónn:
+```sb t1, 0(t0) #-- Escribir el carácter de t1 en la posición actual de la cadena```
+
+5. Detección del final: El final de la cadena lo detectamos bien usando el carácter de terminación '\0' o bien el carácter '\n' que se introduce siempre al final de la cadena (antes del '\0') al invocar el servicio READ_STRING. Hay que leer el carácter actual, y si es alguno de esos, hemos terminado de recorrer la cadena
+
+# Subrutinas -> L9
+Para resolver un problema complejo, dividimos el código en trozos más pequeños: las subrutinas
+
+Las subrutinas es lo que permite que en los lenguajes de alto nivel (python, C, Ada, C++...) se implementen funciones, procedimientos o métodos. Por eso usaremos indistintamente los términos subrutina o función para referirnos al mismo concepto
+
+Las funciones tienen dos misiones fundamentales:
+
+Organizar y estructurar nuestro código: Aplicamos la idea de "divide y vencerás". Para resolver un problema complejo lo dividimos en pequeños trozos (funciones). Cada función realiza una operación muy concreta
+
+Reutilizar el código: El mismo código lo podemos invocar desde difentes partes de nuestro programa, ahorrando memoria, y haciendo más fácil el mantenimiento y depuración de los programas
+
+La magia de las subrutinas está en que al ejecutar la instrucción ret, siempre se retorna a la instrucción siguiente al jal usado para su invocación
+
+### Paso de parámetros
+Tanto el programa principal como la subrutina pueden intercambiar información. El programa principal envía información mediante los parámetros de entrada y la subrutina devuelve información mediante los valores de retorno
+
+El convenio establecido para el paso de parámetros y de valores de retorno es el siguiente:
+
+* El programa principal envía datos a la subrutina mediante los registros a0-a7 (¡¡¡Y SÓLO ESOS!!!). Además se hace en orden: si sólo tiene un argumento, se pasa por a0. Si tiene dos, se pasa el primero por a0 y el segundo por a1. Y así sucesivamente
+* La subrutina devuelve los valores de retorno en los registros a0 y a1, también en orden. Si sólo devuelve un valor, tiene que ser por a0
+
+# Convenio de uso de los registros
+
+Los registros NO PODEMOS usarlos como queramos, porque hay unos convenios para que podamos reutilizar los programas. La violación de estos convenios se considera un ERROR GRAVE, y aunque el programa realice su función correctamente, sería incompatible con el código hecho por otros miembros del equipo
+
+Sólo se pueden pasar parámetros a nuestras subrutinas mediante los registros a0-a7. NUNCA lo haremos usando otros registros
+El paso de parámetros a las subrutinas se hace en orden: El primer argumento se pasa por a0, el segundo por a1, el tercero por a3, etc.
+Sólo se pueden recibir valores de retorno usando los registros a0 y a1
+Los valores de retorno se hacen en orden. Si la función tiene un único valor de retorno se devuelve por a0. Si tiene dos, el segundo por a1
+Los registros s0-s11 son registros estáticos. Esto significa que NO se pueden modificar al ejecutar una subrutina: Su valor, antes y depués de llamar a una subrutina tiene que ser el mismo (no puede cambiar)
+Los registros del t0-t6 son temporales. Esto significa que tras la llamada a una subrutina debemos suponer que HAN CAMBIADO. O dicho de otra manera, si después de llamar a una subrutina usamos los registros temporales, es OBLIGATORIO inicializarlos con algún valor (no podemos dar por supuesto que tienen el mismo valor que antes de llamar a la subrutina)
+La misma regla anterior se aplica a los registros a0-a7: Se consideran temporales, aunque su uso está establecido para el paso de parámetros
+Algunos consejos para no violar el convenio de uso de los registros
+El convenio de uso de registros es muy sencillo, pero es traicionero. A veces pensamos que NO lo estamos violando, pero en realidad sí. Aquí exponemos algunas reglas que seguiremos en los ejercicios para garantizar que se cumple el convenio:
+
+En el programa principal (main) usaremos los registro estáticos s0-s11 para almacenar información que necesitamos durante en el programa principal: punteros a cadenas, punteros a variables, contadores, etc. Puedes usar cualquier de ellos sin temor
+En el programa principal, usaremos los registro temporales t0 - t6 entre llamadas a subrutina. Una vez que llamemos a una subrutina, DEBEMOS SUPONER que los registros temporales han perdido sus valores anteriores. Si los queremos usar, habrá que inicializarlos otra vez
+Dentro de las subrutinas sólo usaremos registros temporales
+Los registros a0-a7 los reservamos para el paso de parámetros
