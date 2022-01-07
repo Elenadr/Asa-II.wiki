@@ -2,6 +2,8 @@
  * [Segmentación s11](#segmentación---s11)
  * [Nano RISC-V Segmentado -> S12](#nano-risc-v-segmentado---s12)
  * [Caracteres alfanuméricos: Tabla ASCII -> L8](#caracteres-alfanuméricos-tabla-ascii---l8)
+ *
+ * [CONVENIO](#convenio-de-uso-de-los-registros)
 
 # TEORÍA
 # Segmentación -> S11
