@@ -3,7 +3,7 @@
  * [Nano RISC-V Segmentado -> S12](#nano-risc-v-segmentado---s12)
  * [Caracteres alfanuméricos L8](#caracteres-alfanuméricos-tabla-ascii---l8)
  * [Subrutinas L9](#subrutinas---l9)
- * [La pila L10]()
+ * [La pila L10](#la-pila-l10)
  * [CONVENIO](#convenio-de-uso-de-los-registros)
 
 # TEORÍA
