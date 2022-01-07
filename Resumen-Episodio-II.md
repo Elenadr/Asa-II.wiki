@@ -1,8 +1,9 @@
 # Indice
  * [Segmentación s11](#segmentación---s11)
  * [Nano RISC-V Segmentado -> S12](#nano-risc-v-segmentado---s12)
- * [Caracteres alfanuméricos: Tabla ASCII -> L8](#caracteres-alfanuméricos-tabla-ascii---l8)
+ * [Caracteres alfanuméricos L8](#caracteres-alfanuméricos-tabla-ascii---l8)
  * [Subrutinas L9](#subrutinas---l9)
+ * [La pila L10]()
  * [CONVENIO](#convenio-de-uso-de-los-registros)
 
 # TEORÍA
@@ -190,3 +191,103 @@ En el programa principal (main) usaremos los registro estáticos s0-s11 para alm
 En el programa principal, usaremos los registro temporales t0 - t6 entre llamadas a subrutina. Una vez que llamemos a una subrutina, DEBEMOS SUPONER que los registros temporales han perdido sus valores anteriores. Si los queremos usar, habrá que inicializarlos otra vez
 Dentro de las subrutinas sólo usaremos registros temporales
 Los registros a0-a7 los reservamos para el paso de parámetros
+
+# La pila L10
+## Niveles de profundidad
+Para abordar problemas más complejos, nos gustaría poder dividir la subrutina, a su vez, en más subrutinas. Así, tenemos una serie de subrutinas encadenadas, unas llamando a otras. Cada vez que llamamos a una subrutina, decimos que descendemos un nivel de profundidad. El programa principal está en el Nivel de profundidad 0. Al llamar a una subrutina, estamos en el nivel 1. Si desde el nivel 1, llamamos a otra subrutina, estaremos en el nivel de pofundidad 2. Y así sucesivamente
+
+Según el nivel de profundidad dónde se encuentra cada función, establecemos la siguiente clasificación:
+
+* Programa principal: Es el que está en el Nivel 0. Se encarga de invocar al resto de funciones
+* Subrutina Hoja (o función Hoja): Es una subrutina que NO invoca a más subrutinas. Por tanto está en su último nivel de profundidad
+* Subrutina intermedia: Es una subrutina que NO es el programa principal NI una subrutina hoja. Se encuentran a partir del nivel 1 y relizan al menos una llamada a otra función (que estará en el nivel 2)
+
+## Registros preservados y NO preservados
+La ABI del RISCV divide los registros en dos categorías, según el comportamiento que tienen al invocar a las subrutinas:
+
+* Registros preservados: Su valor debe ser el mismo ANTES y DEPUÉS de realizar la llamada a la subrutina. Es decir, son registros que está prohibida su MODIFCACIÓN en la subrutina. Se pueden usar dentro de la subrutina, pero sin alterar su valor. Antes de usarlos hay que guardar su valor en memoria, y recuperarlo antes de retornar de la subrutina. Así, el nivel superior los debe ver como si no se hubiesen modificado nunca
+Los registros que se preservan son los estáticos: s0-s11 y el puntero de pila: sp
+
+* Registros NO preservados: Las subrutinas pueden alterar su valor. No sabemos qué subrutinas alteran qué registros. Por eso SIEMPRE supondremos que al llamar a una subrutina, estos registros PIERDEN SU VALOR. Y por tanto, tras cada llamada habrá que inicializarlos otra vez
+Los registros que NO preservan su valor son los temporales: t0-t6 y los de argumentos: a0-a7
+
+## Respetando la ABI RISCV
+Debido a la existencia de estos dos grupos de registros: los estáticos (cuyo valor se preserva entre llamadas) y los temporales (cuyo valor se pierda entre llamadas) hay que tener cuidado al usarlos. Dependiendo de la parte del programa en la que estemos trabajando, podremos usar unos registros u otros
+
+### 1. Trabajando en el programa principal
+Los registros estáticos los podemos usar a discreción. Los temporales también, pero teniendo en cuanta que los tenemos que INICIALIZAR siempre después de cada llamada a subrutina
+
+#### 1.1. Usando registros estáticos en el programa principal
+En el programa principal, al estar en el nivel 0, podemos usar los registros estáticos s0-s11 como queramos y cuando queramos. Tenemos garantizado que su valor NO LO CAMBIARÁ ninguna subrutina
+
+#### 1.2. Usando registros temporales el programa principal
+Los registros temporales (t0-t7, a0-a7) los podemos usar para cualquier cálculo intermedio. Lo único que tenemos que tener en cuenta es que tras realizar una llamada a una subrutia, el valor que contenían hay que darlo por perdido. EN TODOS LOS CASOS. Si no lo suponemos así, estamos violando el convenio (y es un error grave)
+
+### 2. Trabajando en una subrutina
+Cuando implementamos una subrutina tenemos que tener cuidado de no violar el convenio. Necesitamos un mecanismo para preservar los registros: almacenarlos en la memoria para recuperar su valor posteriormente. Este mecanismo lo veremos en detalle más adelante: la pila
+
+#### 2.1.Usando registros estáticos
+Dentro de una subrutina NO PODEMOS modificar los registros estáticos: del s0 al s11. Por tanto, si los queremos usar (o necesitamos usarlos), no tendremos más remedio que guardar su valor en memoria.
+
+#### 2.2.Usando registros temporales
+Los registros temporales los usamos para cualquier uso en la subrutina, sin mayor preocupación. Sin embargo, si realizamos una llamada a subrutia y tenemos en algún registro temporal un valor que necesitamos más adelante, será necesario guardarlo en la pila, realizar la llamada, y luego recuperarlo de la pila
+
+### Subrutinas intermedias y dirección de retorno
+Cuando desde el programa principal llamamos a una subrutina que está en el nivel 1, la dirección de retorno se almacena en el registro ra. Esto garantiza que al ejecutar la instrucción ret se vuelve a la siguiente posición desde donde se invocó la subrutina
+
+Pero ¿qué ocurre si desde esta subrutina de nivel 1 llamamos a su vez a otra de nivel 2?
+
+Ahora es necesario recordar 2 direcciones de retorno. Una es la de retorno al nivel 0 (programa principal), y la otra es la del retorno al nivel 1. La subrutina de nivel 2 es una función hoja, que no llama a ninguna otra, por lo que no tiene que recordar nada
+
+Pero como sólo tenemos un registro ra con ese propósito, al guardar la dirección de retorno de la segunda llamada, machacamos el valor de la primera, perdiéndose su valor.
+
+En todas las subrutinas INTERMEDIAS (en las hojas no hace falta) hay que guardar el contenido del registro ra en la pila y recuperlo antes de ejecutar la instrucción RET.
+
+### Subrutinas y memoria
+Hemos visto que las subrutinas necesitan una zona de memoria propia para almacenar la dirección de retorno, preservar los registros y también para guardar variables locales
+
+¿Cómo podríamos asignar memoria a cada subrutiana, pero gastando menos? La solución es usar una pila. Las subrutinas que están en el mismo nivel pueden reutilizan la memoria, ya que mientras se ejecuta una subrutina, las otras de su nivel no tienen que almacenar nada
+El puntero de pila, SP, apunta siempre a la cima de la pila. Se usa como dirección base para el almacenamiento de la subrutina de cada nivel. Así, cuando el programa principal llama a la primera subrutina, esta decrementa el puntero de pila y deposita la información que necesita guardar en esa zona. Al llamar al siguiente nivel, este puntero se vuelve a decrementar y esa zona es la usada por la subrutina de segundo nivel.
+
+Cuando una subrutina retorna, incrementa el puntero de pila para que vuelva a la posición que tenía al invocar a la función. De esta forma, la memoria se reutiliza con diferentes subrutinas. Es mucho más eficiente
+
+## La pila
+La pila es una zona de memoria disponible para asignar a las subrutinas. Cada subrutina tiene su propia zona de pila en exclusividad: una zona de memoria sólo para ella, para almacenar la dirección de retorno, el contenido de los registros que se quieren preservar y las variables locales
+
+La pila se sitúa en las zonas altas de la memoria y crece hacia las direcciones bajas. Su tamaño es variable. Inicialmente es de 0 palabras. Cada vez que una subrutina necesita la pila, crea su zona en ella, incrementando el tamaño. Al terminar de ejecutarse la subrutina se recupera el espacio.
+Para gestionar la pila se usa el registro sp (stack pointer, X2). NO SE PUEDE USAR PARA OTRA COSA. Su uso es exclusivo para la pila. El registro sp apunta siempre a la cima de la pila: su último elemento introducido
+
+## Creación y liberación de la pila en las subrutinas
+Cada vez que una subrutina necesita usar la pila, tiene reservar espacio. Esto lo hace decrementando el registro sp en el tamaño en bytes que se quiere para su pila. Sólo se pueden usar valores múltiplos de 16 bytes (4 palabras). Típicamente usaremos pilas de 16 bytes (4 palabras) ó 32 bytes (8 palabras)
+
+El esquema de creación de la pila será siempre el mismo, aunque el tamaño se puede variar:
+ 
+1. Se decrementa el registro sp al comenzar, y se vuelve a su valor original antes de retornar
+
+```
+#-- Comienzo de la subrutina
+addi sp, sp, -16
+.
+.
+. 
+#-- Instrucciones de la subrutina
+.
+.
+.
+#-- Fin de la subrutina
+addi sp, sp, 16
+ret
+```
+2. Almacenamiento de la dirección de retorno
+```
+#-- Comienzo subruina
+addi sp, sp, -16
+sw ra, 12(sp) #-- Guardar registro ra en la pila
+.
+#-- Instrucciones de la subrutina
+.
+#-- Fin de la subrutina
+lw ra, 12(sp) #-- Recurperar el registro ra de la pila
+addi sp, sp, 16
+ret
+```
