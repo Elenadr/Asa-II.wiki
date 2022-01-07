@@ -1,7 +1,7 @@
 # Indice
  * [Segmentación s11](#segmentación---s11)
- * [Nano RISC-V Segmentado -> S12]()
- * [# Caracteres alfanuméricos: Tabla ASCII -> L8]()
+ * [Nano RISC-V Segmentado -> S12](nano-risc-v-segmentado---s12)
+ * [Caracteres alfanuméricos: Tabla ASCII -> L8]()
 
 # TEORÍA
 # Segmentación -> S11
