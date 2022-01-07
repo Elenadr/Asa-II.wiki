@@ -1,6 +1,9 @@
 # Indice
- * 
-**# Teoría**
+ * [Segmentación s11](segmentación---s11)
+ * [Nano RISC-V Segmentado -> S12]()
+ * [# Caracteres alfanuméricos: Tabla ASCII -> L8]()
+
+# TEORÍA
 # Segmentación -> S11
 
 ## Modo de ejecución 
@@ -101,7 +104,7 @@ La solución es mixta: se usa el adelantamiento pero hay que introducir una inst
 ## Conclusiones
 La implementación segmentada nos ofrece un mayor rendimiento. Sin embargo, su implementación no es tan sencilla como parecía al comienzo. La ejecución de instrucciones en paralelo presenta problemas, que se traducen en una caida del rendimiento y un aumento de la complejidad en el hardware y/o en el software (Compiladores)
 
-**# Labortatorio**
+# Labortatorio
 # Caracteres alfanuméricos: Tabla ASCII -> L8
 
 Para representar caracteres se usa una codificación: se asignan números para representar cada caracter. 
