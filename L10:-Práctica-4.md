@@ -12,6 +12,7 @@ jal tarea1
 mv a0, s0
 mv a1, t0
 
+
 #....
 ```
 * ¿Cuanto valor a0?
@@ -117,7 +118,8 @@ jal tarea1
 
 mv a0, s0
 mv a1, t0
-
+// Está línea es erronea, despues de una funcion se pierde el valor t0. 
+// Podemos corregir el programa cambiando t0 por s1, YA que con los registros estáticos no hay problema
 #....
 ```
 2. Este fragmento de programa principal. La función print_int(num) tiene un parámetro de entrada y ninguno de salida
@@ -126,7 +128,7 @@ mv a1, t0
 
 li a0, 5
 jal print_int
-
+li a0, 5
 jal print_int 
 #.....
 ```
@@ -145,6 +147,37 @@ inc:
      mv a0, s0
      ret
 ```
+No podemos hacer eso con el s0, luego proponemos cambiarlo por a0
+```assembly
+li a0, 5
+```
+otra opcion usando so
+```assembly
+#-- Punto de entrada
+inc: 
+
+     #-- Reservar espacio para la pila
+     addi sp, sp, -16
+
+     #-- Almacenar s0 en la pila
+     sw s0, 0(sp)
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+
+     #-- Recuperar s0 de la pila
+     lw s0, 0(sp)
+     
+     #-- Liberar espacio de la pila
+     addi sp, sp, 16
+     ret
+```
 4. Fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1
 ```assembly
 #-- Punto de entrada
@@ -157,7 +190,8 @@ par:
 
     #-- Imprimir mensaje
     jal mensaje_par
-
+    #.... es par
+    li t0, 1
     #-- devolver codigo de retorno (que está en t0)
     mv a0, t0
     ret
@@ -987,20 +1021,315 @@ fin:	#-- Mprimir caracter de newline
 Escribe el siguiente programa, formado por dos ficheros independientes: el programa principal y la función concat(pcad1, pcad2)
 
     La función concat(pcad1, pcad2) tiene dos argumentos de entrada: son punteros a dos cadenas. No tiene ningún parámetro de salida. La cadena 2 se copia al final de la cadena 1 (los caracteres '\n' y '\0' del cadena 1 se aliminan, sobreescribiendo encima los de la cadena 2) de forma que la cadena 1 es ahora una única cadena, formada mediante la concatenación de la primera con la segunda
+```assembly
+#-----------------------------------------------------
+#-- Funcion: concat(pcad1, pcad2)
+#--
+#-- Concatenar la cadena 2 a la 1
+#--
+#-- ENTRADAS:
+#--  a0: Puntero a la cadena 1
+#--  a1: Puntero a la cadena 2
+#-- SALIDAS: Ninguna
+#----------------------------------------------------
 
+	#-- Punto de entrada
+	.globl concat
+	
+	.text
+concat:	
+
+	#--Ir al final de la cadena 1
+	
+bucle:	
+	li t1, '\n'
+	lb t0, 0(a0)
+	
+	#-- Si llegamos al caracter '\n' hemos terminado
+	beq t0, t1, copiar
+	
+	#-- Apuntar al siguiente caracter
+	addi a0, a0, 1
+	
+	#-- Repetir
+	b bucle
+	
+	#-- Copiar la cadena 2 a continuacion de la 1
+copiar:	
+	#-- Leer caracter de cadena 2
+	lb t1, 0(a1)
+	
+	#-- Copiarlo en la cadena 1
+	sb t1, 0(a0)
+	
+	#-- Si es el caracter \0 terminar
+	beq t1, zero, fin
+	
+	#-- Incrementar los punteros
+	addi a0, a0, 1
+	addi a1, a1, 1
+	
+	#-- Repetir
+	b copiar
+	
+fin:
+	#-- Terminar
+	ret
+
+```
     El programa principal pide al usuario una cadena, luego un prefijo y finalmente un sufijo. Mediante llamadas a la función concat() debe construir una cadena formada por el prefijo-cadena-sufijo. Esta cadena se imprimirá en la consola
+```assembly
+#-- Programa principal
+#-- pide al usuario una cadena, luego un prefijo y finalmente un sufijo. 
+#-- Mediante llamadas a la función concat() debe construir una cadena formada por el prefijo-cadena-sufijo. 
+#-- Esta cadena se imprimirá en la consola
+
+	.include "servicios.s"
+	.eqv MAX 1024
+	.data
+prefijo:  .space MAX
+cadena:   .space MAX
+sufijo:   .space MAX
+msg:	.string "\nCadena: "
+msg1:	.string "\nPrefijo: "
+msg2:	.string "Sujifo: "
+	
+	.text
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leemos la cadena por el teclado
+	la a0, cadena
+	li a1, MAX
+	li a7, READ_STRING
+	ecall
+		
+	#-- Imprimir el mensaje
+	la a0, msg1
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leemos prejifo
+	la a0, prefijo
+	li a1, MAX
+	li a7, READ_STRING
+	ecall
+	
+	#-- Imprimir el mensaje sijigo
+	la a0, msg2
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leer el sujifo
+	la a0, sufijo
+	li a1, MAX
+	li a7, READ_STRING
+	ecall
+
+	#-- Concatear la cadena al prefijo
+	la a0, prefijo
+	la a1, cadena
+	jal concat
+
+	#-- Concatenar el sufijo
+	la a0, prefijo
+	la a1, sufijo
+	jal concat
+	
+	#-- Imprimir salto de linea
+	li a0, '\n'
+	li a7, PRINT_CHAR
+	ecall
+	
+	#-- Imprimir la cadena completa
+	la a0, prefijo
+	li a7, PRINT_STRING
+	ecall 		
+	#-- Terminar
+	li a7, EXIT
+	ecall
+
+```
 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej09-1.gif)
 
 # Ejercicio 10
 
 Escribe el siguiente programa, formado por tres ficheros independientes: el programa principal, la función cifrar(pcad,k) y la función descifrar(pcad, k)
+La función cifrar(pcad,k) tiene dos argumentos de entrada. El primer es un puntero a la cadena a cifrar y el segundo es la clave para cifrar. Es un número entero entre 1 y 255. Es el valor que se suma a cada carácter de la cadena original para cifrar
+```assembly
+# La función cifrar(pcad,k) tiene dos argumentos de entrada. 
+#-- El primer es un puntero a la cadena a cifrar y el segundo es la clave para cifrar. 
+#-- Es un número entero entre 1 y 255. Es el valor que se suma a cada carácter de la cadena original para cifrar
+#-----------------------------------------------------
+#-- Funcion: cifrar(pcad, k)
+#--
+#-- ENTRADAS:
+#--  a0: Puntero a la cadena 1
+#--  a1: clave (1 -255))
+#-- SALIDAS: Ninguna
+#----------------------------------------------------
+#-- Punto de entrada
+	.globl cifrar
+	
+	.text
+cifrar:	
+	
+bucle:	
+	# -- leer el caranter
+	lb t0, 0(a0)
+	
+	#-- Si es '\n' hemos terminado
+	li t1, '\n'
+	beq t0, t1, fin
+	
+	# -- si no, sumamos la clave
+	add t0, t0, a1
+	
+	#-- guardas cifrado
+	sb t0, 0(a0)
+	
+	#-- Apuntar al siguiente caracter
+	addi a0, a0, 1
+	
+	#-- Repetir
+	b bucle
+	
+fin:
+	#-- Terminar
+	ret
+```
+La función descifrar(pcad, k) tiene los mismos parámetros que la función cifrar() pero realiza el descifrado. Está implementanda llamando a la función de cifrar pero con la clave -k (la clave cambiada de signo)
+```assembly
+# La función descifrar(pcad, k) tiene los mismos parámetros que la función cifrar() 
+#-- Está implementanda llamando a la función de cifrar pero con la clave -k (la clave cambiada de signo)
+#-----------------------------------------------------
+#-- Funcion: cifrar(pcad, k)
+#--
+#-- ENTRADAS:
+#--  a0: Puntero a la cadena 1
+#--  a1: clave (1 -255))
+#-- SALIDAS: Ninguna
+#----------------------------------------------------
+#-- Punto de entrada
+	.globl descifrar
+	
+	.text
+descifrar:	
+	
+	addi sp, sp, -16
+	
+	sw ra, 12(sp)
+	
+	#-- Multiplicar a1 por -1
+	li t0, -1
+	mul a1, a1,t0
+	
+	# -- llamar a ifrar
+	jal cifrar
+	
+	lw ra, 12(sp)
+	
+	addi sp, sp, 16
+	
+fin:
+	#-- Terminar
+	ret
+```
+El programa principal pide al usuario que introduzca una cadena inicial y la clave. Imprime primero la cadena sin cifrar. Luego llama a cifrar() y la imprime cifrada. Después llama a descifrar() y la imprime descifrada. Finalmente termina
+```assembly
+#-- Programa principal
+#-- pide al usuario que introduzca una cadena inicial y la clave. 
+#-- Imprime primero la cadena sin cifrar. Luego llama a cifrar() y la imprime cifrada. 
+#-- Después llama a descifrar() y la imprime descifrada. Finalmente termina
 
-    La función cifrar(pcad,k) tiene dos argumentos de entrada. El primer es un puntero a la cadena a cifrar y el segundo es la clave para cifrar. Es un número entero entre 1 y 255. Es el valor que se suma a cada carácter de la cadena original para cifrar
+	.include "servicios.s"
+	.eqv MAX 1024
+	.data
+cadena:  .space MAX
+clave:   .space MAX
 
-    La función descifrar(pcad, k) tiene los mismos parámetros que la función cifrar() pero realiza el descifrado. Está implementanda llamando a la función de cifrar pero con la clave -k (la clave cambiada de signo)
+msg:	.string "\nCadena: "
+msg1:	.string "Clave (0-255): "
+msg2:	.string "Cadena sin cifrar: "
+msg3:	.string "Cadena cifrada: "
+msg4:	.string "Cadena descifrada: "	
 
-    El programa principal pide al usuario que introduzca una cadena inicial y la clave. Imprime primero la cadena sin cifrar. Luego llama a cifrar() y la imprime cifrada. Después llama a descifrar() y la imprime descifrada. Finalmente termina
+	.text
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leemos la cadena por el teclado
+	la a0, cadena
+	li a1, MAX
+	li a7, READ_STRING
+	ecall
+		
+	#-- Imprimir el mensaje
+	la a0, msg1
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leemos prejifo
+	li a7, READ_INT
+	ecall
+	#-- Guardar a0 en s0 // LA CLAVE
+	mv s0, a0
+	
+	#-- Imprimir el mensaje ORIGINAL
+	la a0, msg2
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Imprimir la cadena sin cifrar
+	la a0, cadena
+	li a7, PRINT_STRING
+	ecall 		
+	
+	#-- llama a cifrar
+	# movemos puntero a la cadena a a0
+	# -- movemos clave a a1
+	la a0, cadena
+	mv a1, s0 
+	jal cifrar
+
+	#-- Imprimir el mensaje de cad cifrada
+	la a0, msg3
+	li a7, PRINT_STRING
+	ecall
+	#-- Imprimir la cadena cifrada
+	la a0, cadena
+	li a7, PRINT_STRING
+	ecall 
+	
+	# llama a descifrar
+	jal descifrar
+	
+	#-- Imprimir el mensaje de cad descifrada
+	la a0, msg4
+	li a7, PRINT_STRING
+	ecall
+	#-- Imprimir la cadena descifrada
+	la a0, cadena
+	li a7, PRINT_STRING
+	ecall 
+	#-- Imprimir salto de linea
+	li a0, '\n'
+	li a7, PRINT_CHAR
+	ecall
+	
+
+	#-- Terminar
+	li a7, EXIT
+	ecall
+
+```
 
 ![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/L10/Ej10-1.gif)
 
