@@ -5,7 +5,8 @@
 ## Exámenes
 * [Test práctica 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Test-Pr%C3%A1ctica-17-11-2021)
 * [Test teoría 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Examen-Teor%C3%ADa-17-11-2021)
-* [Teleco ENERO 2021](https://github.com/Elenadr/Asa-II/wiki/TELECO-ENERO-2021)
+* [Teleco ENE 2021](https://github.com/Elenadr/Asa-II/wiki/TELECO-ENERO-2021)
+* [Gisam DIC 2021](https://github.com/Elenadr/Asa-II/wiki/GISAM-DIC-2019)
 ## Sesiones teoría
 * [S3 - Rendimiento](https://github.com/Elenadr/Asa-II/wiki/S3:-Computadores-y-Rendimiento)
 * [S4 - CISC-RISC](https://github.com/Elenadr/Asa-II/wiki/S4:-ISA.-Repertorios-CISC-y-RISC)
