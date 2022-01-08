@@ -15,7 +15,7 @@ Welcome to the Asa-II wiki!
 * [S6 - Electrónica](https://github.com/Elenadr/Asa-II/wiki/S6:-Nivel-de-Electr%C3%B3nica-Digital)
 * [S7 - Computador](https://github.com/Elenadr/Asa-II/wiki/S7---Computador)
 * [S8 - El procesador](https://github.com/Elenadr/Asa-II/wiki/S8---El-procesador)
-* S9 - Computador -> Es de repaso de Monociclo
+
 ## Episodio I de Sesiones de Laborarorio
 * [L1: Práctica 1-1. RARs](https://github.com/Elenadr/Asa-II/wiki/L1---Pr%C3%A1ctica-1)
 * [L2: Práctica 1-2. Ensamblador](https://github.com/Elenadr/Asa-II/wiki/L2---Pr%C3%A1ctica-1)
