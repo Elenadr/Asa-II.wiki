@@ -239,17 +239,92 @@ v1:	.byte 0xAA
 	ecall
 ```
 1. ¿Cual es el tamaño total en bytes de los datos almacenados en el segmento de datos?
+La cadena ocupa 5 bytes (4 caracteres + el \0). A continuación hay definidos 4 bytes, por lo que el tamaño total es de 5 + 4 = 9 bytes. Esta es la posición de los elementos en el segmento de datos:
+
+![](https://github.com/myTeachingURJC/2019-20-LAB-AO/raw/master/wiki/Soluciones-ejercicios/Sesion-06/Ej05-1.png)
 1. ¿Cuántas palabras del segmento de datos se están usando?
+En total los datos ocupan 3 palabras, aunque de la última sólo se usa un bytes
 1. ¿Cuales son los bytes almacenados?
+Los bytes almacenados, en orden, son '1','2','3','4','\0',0xAA,0xBB,0xCC, 0xDD
 1. Ejecuta el programa. ¿Qué ocurre?
+Al ejecutarlo se produce un error en tiempo de ejecución (una excepción). Estos errores se consideran graves, porque se aborta el programa por completo. En concreto, es un error de alineamiento de palabras
 1. Soluciona el error, pero sólo modificando el segmento de datos
+```assembly
+#-- Solución ejercicio 5
+	
+	.data
+	
+	.string "1234"
+	
+v1:	.word 0xDDCCBBAA
+	
+	.text
+	
+	la t0, v1
+	lw t1, 0(t0)
+	
+	li a7,10
+	ecall
+```
 1. A partir del código original, soluciona el error pero sólo modificando el segmento de código
+```assembly
+#-- Solución ejercicio 5
+	
+	.data
+	
+	.string "1234"
+v1:	.byte 0xAA
+	.byte 0xBB
+	.byte 0xCC
+	.byte 0xDD
+	
+	.text
+	
+	la t0, v1
+	lb t1, 0(t0)
+	
+	li a7,10
+	ecall
+```
 
 # Ejercicio 6
 Escribe un programa en el que se defina la cadena "Hola\n" en tiempo de compilación. El programa la imprimirá en la consola. A continuación accederá a memoria y cambiará el carácter 'a' por una 'i', e imprimirá la nueva cadena. Al ejecutar el programa, en la consola deberá aparecer lo siguiente:
 ```
 Hola
 Holi
+```
+```assembly
+#-- Programa principal
+#--Escribe un programa en el que se defina la cadena "Hola\n" en tiempo de compilación.
+#--  El programa la imprimirá en la consola. A continuación accederá a memoria y cambiará 
+#-- el carácter 'a' por una 'i', e imprimirá la nueva cadena.
+
+	.include "servicios.asm"
+
+	.data
+
+msg:	.string "Hola\n "
+
+
+	.text
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- MODIFICAR A POR I
+	li t1, 'i'
+	sb t1, 3(a0)
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
 ```
 # Ejercicio 7
 Escribir un programa para hacer un cifrado simple de la cadena definida en tiempo de compilación "Hola\n". Primero se imprime el mensaje original: "Hola". A continuación se incrementan los 4 caracteres en una unidad 1 (sin hacer bucles, porque todavía no sabemos). Finalmente se imprime la cadena resultante, que ya está cifrada. En la consola deberá aparecer:
@@ -258,15 +333,172 @@ Hola
 Ipmb
 ```
 Para incrementar cada carácter hay que cargarlo en un registro, sumarle una unidad, y volverlo a guardar en su posición
+```assembly
+#-- Escribir un programa para hacer un cifrado simple de la cadena definida en tiempo de compilación "Hola\n". 
+#-- Primero se imprime el mensaje original: "Hola". A continuación se incrementan los 4 caracteres en una unidad 1 
+#-- (sin hacer bucles, porque todavía no sabemos). Finalmente se imprime la cadena resultante, que ya está cifrada. 
+#-- En la consola deberá aparecer:
+
+	.include "servicios.asm"
+
+	.data
+
+msg:	.string "Hola\n"
+
+
+	.text
+	
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Leer cada byte de la cadena, incrementarlo y guardarlo
+	#-- H
+	lb t0, 0(a0)
+	addi t0, t0, 1
+	sb t0, 0(a0)
+	#-- o
+	lb t0, 1(a0)
+	addi t0, t0, 1
+	sb t0, 1(a0)
+	#-- l
+	lb t0, 2(a0)
+	addi t0, t0, 1
+	sb t0, 2(a0)
+	#-- a
+	lb t0, 3(a0)
+	addi t0, t0, 1
+	sb t0, 3(a0)
+	#-- Imprimir el mensaje
+	la a0, msg
+	li a7, PRINT_STRING
+	ecall
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
+```
 
 # Ejercicio 8
 Escribir un programa que defina tres variales en la memoria, en este orden. Primero una palabra (v1), después una media palabra (v2) y finalmente un byte (v3). Deben estar inicializados con los valores 0xCADACAFE, 0xBACA y 0xEA respectivamente. El programa deberá incrementar en una unidad cada una de estas variables, y terminar
+```assembly
+#-- Escribir un programa que defina tres variales en la memoria, en este orden.
+#--  Primero una palabra (v1), después una media palabra (v2) y finalmente un byte (v3). 
+#-- Deben estar inicializados con los valores 0xCADACAFE, 0xBACA y 0xEA respectivamente. 
+#-- El programa deberá incrementar en una unidad cada una de estas variables, y terminar
+
+	.include "servicios.asm"
+
+	.data
+v1:	.word 0xCADACAFE
+v2:	.half 0xBACA
+v3:	.byte 0xEA
+	
+	.text
+	
+	#-- Incrementar la palabra
+	la t0, v1
+	lw t1, 0(t0)
+	addi t1, t1, 1
+	sw t1, 0(t0)
+	
+	#-- Incrementar media palabra
+	la t0, v2
+	lh t1, 0(t0)
+	addi t1, t1, 1
+	sh t1, 0(t0)
+	
+	#-- Incrementar byte
+	la t0, v3
+	lb t1, 0(t0)
+	addi t1, t1, 1
+	sb t1, 0(t0)
+	
+	#-- Terminar
+	li a7, EXIT
+	ecall
+```
 
 # Ejercicio 9
 En este ejemplo vamos a manejar los dos displays de 7 segmentos: el derecho y el izquierdo. Escribir un programa que defina dos contadores, uno inicializado a 0 y otro inicializado a 1. Los valores de estos contadores se escribirán en los puertos de salida del display derecho y el izquierdo, respectivamente (recordar que son bytes). Luego se incrementan los contadores y se repite en un bucle infinito.
 Para probarlo, bien bajar la velocidad de ejecución o bien colocar un breakpoint y ejecutar con el play. En los dos displays veremos ciertos segmentos encendidos y ciertos apagados.
+```assembly
+#-- En este ejemplo vamos a manejar los dos displays de 7 segmentos: el derecho y el izquierdo. 
+#--Escribir un programa que defina dos contadores, uno inicializado a 0 y otro inicializado a 1. 
+#--Los valores de estos contadores se escribirán en los puertos de salida del display derecho 
+## y el izquierdo, respectivamente (recordar que son bytes). Luego se incrementan los contadores 
+#--y se repite en un bucle infinito. Para probarlo, bien bajar la velocidad de ejecución 
+#-- o bien colocar un breakpoint y ejecutar con el play. En los dos displays veremos ciertos segmentos encendidos y ciertos apagados.
+
+	#-- Direccion base de acceso a los displays
+	.eqv BASE 0xFFFF0010
+	
+	#-- Desplazamientos de acceso a los displays
+	.eqv DISP_R 0
+	.eqv DISP_L 1
+	
+	.text
+	
+	#-- Registro t0 para acceder a los displays de 7 segmentos
+	li t0, BASE
+	
+	#-- Contador 1 en registro t1. Inicializado a 0
+	li t1, 0
+	
+	#-- Contador 2 en registro t2. Inicializado a 1
+	li t2, 1
+bucle:	#-- Escribir contadores en los puertos de salida de los displays
+	sb t1, DISP_R(t0)
+	sb t2, DISP_L(t0)
+	
+	#-- Incrementar los contadores
+	addi t1, t1, 1
+	addi t2, t2, 1
+	
+	#-- Repetir
+	b bucle
+```
 
 # Ejercicio 10
 Escribe un programa para leer el código de cualquiera de las teclas de la primera fila del teclado hexadecimal. Este código se debe escribir en el puerto de salida del display de 7 segmentos izquierdo. Meterlo en un bucle infinito para que esta operación se realiza todo el tiempo.
 No olvidar probarlo a baja velocidad, para que se refresque el teclado y el display
+```assembly
+#-- Escribe un programa para leer el código de cualquiera de las teclas de la primera fila del teclado hexadecimal. 
+#-- Este código se debe escribir en el puerto de salida del display de 7 segmentos izquierdo. 
+#-- Meterlo en un bucle infinito para que esta operación se realiza todo el tiempo.
+#-- No olvidar probarlo a baja velocidad, para que se refresque el teclado y el display
 
+	#-- Direccion base de acceso a los displays
+	.eqv BASE 0xFFFF0010
+	
+	#-- Desplazamientos de acceso a los displays
+	.eqv DISP_L 01
+	#-- Seleccion de la fila
+	.eqv KEY_ENA 02  #-- BASE + 2
+	
+	#-- Lectura del codigo de tecla
+	.eqv KEY_RD  04  #-- BASE + 4
+	
+	.text
+	
+	#-- Puntero base de acceso a perifericos
+	li t0, BASE
+
+	#-- Bucle infinito que está constntemente leyendo la 
+	#-- primera fila
+bucle:		
+	#-- Seleccionar la fila 1
+	li t1, 01
+	sb t1, KEY_ENA(t0)
+	
+	#-- Leer la tecla
+	lb t2, KEY_RD(t0)
+	
+	#-- Escribir el código en el display izquierdo
+	sb t2, DISP_L(t0)
+	
+	b bucle
+	#-- Repetir
+	b bucle
+```
