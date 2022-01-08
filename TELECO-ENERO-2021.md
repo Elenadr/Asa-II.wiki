@@ -1,4 +1,4 @@
-# TELECO ENERO 2021
+
 * max.s
 ```assembly
 	.globl max
