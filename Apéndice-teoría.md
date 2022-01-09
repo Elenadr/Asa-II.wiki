@@ -127,3 +127,202 @@ Se pide
 * a) Tiempo que tarda en ejecutar en el computador A
 * b) Tiempo que tarda en ejecutarse en el computador B
 * c) Tiempo que tarda en ejecutarse en el computador C
+
+# L10
+#### Ejercicio 1
+1. Dentro de un programa principal se tiene el siguiente fragmento de código
+
+``` assembly
+#....
+
+li s0, 30
+li t0, 5
+jal tarea1
+
+mv a0, s0
+mv a1, t0
+
+
+#....
+```
+* ¿Cuanto valor a0?
+30
+* ¿Cuanto vale a1?
+Indefinido.
+
+2. Este fragmento de programa principal llama a la función print_int(num), que imprime en la connsola el número entero pasado como parámetro y no retorna ningún valor. ¿Es correcto? ¿Qué numeros se imprimen en la consola?
+``` assembly
+#....
+
+li a0, 5
+jal print_int
+
+jal print_int 
+#.....
+```
+No es correcto. La segunda llamada a jal. tiene a0 un valor indefinido.
+Para solucionarlo, proponemos el siguiente código.
+``` assembly
+#....
+
+li a0, 5
+jal print_int
+
+li a0, 5
+jal print_int 
+#.....
+```
+
+3. Este es un fragmento de código de un programa principal. ¿Cual es el valor del registro t0 al ejecutarse?
+``` assembly
+li t0, 5
+li s0, 25
+jal tarea1
+
+addi s1, s0, 1
+
+jal tarea2
+
+addi s2, s1, 1
+mv t0, s0
+```
+t0 vale, lo que valga s0, 25.
+
+4. La función tarea1() no tiene ningún parámetro de entrada, ni retorna ningún valor. Este es un fragmento de código de su implementacion
+```assembly
+# -- Punto de entrada
+tarea1: 
+   mv t1, s0
+
+#.....aquí habría más código...
+```
+¿Se está violando el convenio de uso de registros?
+Sí, se está violando el convenio. No le puedo pasr información a la función por el parámetro s0.
+
+5. La función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad. Este es un fragmento de su implementación. ¿Es correcto?
+```assembly
+#-- Punto de entrada
+inc: 
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+     ret
+```
+La línea mv s0, a0, está violando el convenio.
+
+6. Este es el un fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1. ¿Es correcto?
+```assembly
+#-- Punto de entrada
+par:  
+
+    #.... resto de instrucciones
+
+    #.... es par
+    li t0, 1
+
+    #-- Imprimir mensaje
+    jal mensaje_par
+
+    #-- devolver codigo de retorno (que está en t0)
+    mv a0, t0
+    ret
+```
+Al llamar al mensaje par, perdemos los regstros temporales. Luego no es correcto, estamos devolviendo un valor indefinido.
+
+#### Ejercicio 2
+
+1. En los siguientes fragmentos de código se está violando alguno de los convenios. Escribir el código necesario para solucionarlo,  e forma que se cumplan las normas de la ABI RISCV
+Fragmento de código dentro de un programa principal
+```assembly
+#....
+
+li s0, 30
+li t0, 5
+jal tarea1
+
+mv a0, s0
+mv a1, t0
+// Está línea es erronea, despues de una funcion se pierde el valor t0. 
+// Podemos corregir el programa cambiando t0 por s1, YA que con los registros estáticos no hay problema
+#....
+```
+2. Este fragmento de programa principal. La función print_int(num) tiene un parámetro de entrada y ninguno de salida
+```assembly
+#....
+
+li a0, 5
+jal print_int
+li a0, 5
+jal print_int 
+#.....
+```
+3.Fragmento de la función inc(x) recibe un valor entero y lo devuelve incrementado en una unidad
+```assembly
+#-- Punto de entrada
+inc: 
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+     ret
+```
+No podemos hacer eso con el s0, luego proponemos cambiarlo por a0
+```assembly
+li a0, 5
+```
+otra opcion usando so
+```assembly
+#-- Punto de entrada
+inc: 
+
+     #-- Reservar espacio para la pila
+     addi sp, sp, -16
+
+     #-- Almacenar s0 en la pila
+     sw s0, 0(sp)
+
+     #-- Leer el primer argumento
+     mv s0, a0
+
+     #-- Incrementar su valor en una unidad
+     addi s0, s0, 1
+
+     #-- Devolver el valor incrementado por a0
+     mv a0, s0
+
+     #-- Recuperar s0 de la pila
+     lw s0, 0(sp)
+     
+     #-- Liberar espacio de la pila
+     addi sp, sp, 16
+     ret
+```
+4. Fragmento de la función par() que comprueba si el número de caracteres de una cadena es par. Si lo es, llama a la función mensaje_par() que imprime en la consola un mensaje indicando que es par. Luego devuelve por a0 el código 1
+```assembly
+#-- Punto de entrada
+par:  
+
+    #.... resto de instrucciones
+
+    #.... es par
+    li t0, 1
+
+    #-- Imprimir mensaje
+    jal mensaje_par
+    #.... es par
+    li t0, 1
+    #-- devolver codigo de retorno (que está en t0)
+    mv a0, t0
+    ret
+```
