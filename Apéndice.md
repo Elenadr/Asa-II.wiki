@@ -7,6 +7,37 @@ Comrpobar si dos regsitro son iguales o diferentes
 * [Cambiar a por i](https://github.com/myTeachingURJC/2019-20-LAB-AO/wiki/L8:-Practica-3#manipulaci%C3%B3n-de-caracteres)
 * [Incrementar](https://github.com/myTeachingURJC/2019-20-LAB-AO/wiki/L9:-Practica-4#separaci%C3%B3n-por-ficheros)
 
+Los ejercicios de aquí abajo se encuentran resueltos en [L6](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+* [L6 - Ejercicio 2](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+Escribe un programa que defina las dos cadenas siguientes: "Hola\n" y "Adios\n" en tiempo de compilación, y que las imprima por la consola, de manera independiente (primero una cadena y luego la otra)
+
+* [L6 - Ejercicio 3](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+Escribe un programa que realice la suma de dos números enteros que se piden al usuario. El programa imprimirá el mensaje correspondiente en cada momento, informando al usuario de lo que debe hacer: "Introduce primer numero", "Introduce el segundo numero", y "La suma es: "
+
+* [L6 - Ejercicio 4](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+Escribe un programa que saque un mensaje pidiendo al usuario que entre un texto: "Introduce un texto: ", el usuario lo introduce y se almacena en una cadena en memoria. A continuación se escribe el mensaje "Esto es lo que has escrito: ". En la siguiente línea debe aparecer el texto introducido por el usuario
+
+* [L6 - Ejercicio 6](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)Ejercicio 6
+Escribe un programa en el que se defina la cadena "Hola\n" en tiempo de compilación. El programa la imprimirá en la consola. A continuación accederá a memoria y cambiará el carácter 'a' por una 'i', e imprimirá la nueva cadena. Al ejecutar el programa, en la consola deberá aparecer lo siguiente:
+Hola
+Holi
+
+* [L6 - Ejercicio 7](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+Escribir un programa para hacer un cifrado simple de la cadena definida en tiempo de compilación "Hola\n". Primero se imprime el mensaje original: "Hola". A continuación se incrementan los 4 caracteres en una unidad 1 (sin hacer bucles, porque todavía no sabemos). Finalmente se imprime la cadena resultante, que ya está cifrada. En la consola deberá aparecer:
+Hola
+Ipmb
+
+Para incrementar cada carácter hay que cargarlo en un registro, sumarle una unidad, y volverlo a guardar en su posición
+
+* [L6 - Ejercicio 8](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+Escribir un programa que defina tres variales en la memoria, en este orden. Primero una palabra (v1), después una media palabra (v2) y finalmente un byte (v3). Deben estar inicializados con los valores 0xCADACAFE, 0xBACA y 0xEA respectivamente. El programa deberá incrementar en una unidad cada una de estas variables, y terminar
+
+* [L6 - Ejercicio 9](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2)
+En este ejemplo vamos a manejar los dos displays de 7 segmentos: el derecho y el izquierdo. Escribir un programa que defina dos contadores, uno inicializado a 0 y otro inicializado a 1. Los valores de estos contadores se escribirán en los puertos de salida del display derecho y el izquierdo, respectivamente (recordar que son bytes). Luego se incrementan los contadores y se repite en un bucle infinito.
+Para probarlo, bien bajar la velocidad de ejecución o bien colocar un breakpoint y ejecutar con el play. En los dos displays veremos ciertos segmentos encendidos y ciertos apagados.
+
+* [L6 - Ejercicio 10](https://github.com/Elenadr/Asa-II/wiki/L6---Pr%C3%A1ctica-2) Escribe un programa para leer el código de cualquiera de las teclas de la primera fila del teclado hexadecimal. Este código se debe escribir en el puerto de salida del display de 7 segmentos izquierdo. Meterlo en un bucle infinito para que esta operación se realiza todo el tiempo. No olvidar probarlo a baja velocidad, para que se refresque el teclado y el display
+
 Los ejercicios de aquí abajo se encuentran resueltos en [L7](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3)
 
 * [L7](https://github.com/Elenadr/Asa-II/wiki/L7---Pr%C3%A1ctica-3) Ejercicio 1 Escribe un programa que pida al usuario dos números enteros e imprima el mensaje "IGUALES" si son iguales y "DIFERENTES" si son distintos. 
