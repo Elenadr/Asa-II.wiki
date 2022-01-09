@@ -12,7 +12,7 @@
 * [Teleco ENE 2021](https://github.com/Elenadr/Asa-II/wiki/TELECO-ENERO-2021)
 * [Gisam DIC 2019](https://github.com/Elenadr/Asa-II/wiki/GISAM-DIC-2019)
 * [Gisam JUL 2020](https://github.com/Elenadr/Asa-II/wiki/GISAM-JUL-2020)
-* [Teoría Gisam ENE 2021]()
+* [Teoría Gisam ENE 2021](https://github.com/Elenadr/Asa-II/wiki/Teor%C3%ADa-GISAM-2021-ENE)
 
 ## Sesiones teoría
 * [S3 - Rendimiento](https://github.com/Elenadr/Asa-II/wiki/S3:-Computadores-y-Rendimiento)
