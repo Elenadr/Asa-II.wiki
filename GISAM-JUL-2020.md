@@ -1,0 +1,1 @@
+[Enunciado en pdf](https://github.com/Elenadr/Asa-II/blob/main/GISAM_JUL2020/2020-07-03-exam-Enunciado.pdf)
