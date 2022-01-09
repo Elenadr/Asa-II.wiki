@@ -41,7 +41,7 @@ fin:	#--z  Punto de salida
 
 * copiar
 
-```assemby
+```assembly
  #------------------------------------------------------------------
 #- SUBRUTINA: copiar(psrc, pdest)
 #-- Debe copiar la cadena origen a la zona indicada por el
