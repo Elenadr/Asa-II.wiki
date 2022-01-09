@@ -1,5 +1,6 @@
 Welcome to the Asa-II wiki!
 # Resúmenes
+* [Apéndice](https://github.com/Elenadr/Asa-II/wiki/Ap%C3%A9ndice)
 * [Resumen del Episodio I](https://github.com/Elenadr/Asa-II/wiki/Resumen)
 * [Resumen del Episodio II](https://github.com/Elenadr/Asa-II/wiki/Resumen-Episodio-II)
 # Exámenes
