@@ -1,8 +1,10 @@
 # [Índice](https://github.com/Elenadr/Asa-II/wiki)
 ## Cosas para recordar
+* [Apéndice lab](https://github.com/Elenadr/Asa-II/wiki/Ap%C3%A9ndice)
+* [Apéndice teoría](https://github.com/Elenadr/Asa-II/wiki/Ap%C3%A9ndice-teor%C3%ADa)
 * [Resumen primer parcial](https://github.com/Elenadr/Asa-II/wiki/Resumen)
 * [Resumen examen final](https://github.com/Elenadr/Asa-II/wiki/Resumen-Episodio-II)
-* [Apéndice](https://github.com/Elenadr/Asa-II/wiki/Ap%C3%A9ndice)
+
 ## Exámenes
 * [Test práctica 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Test-Pr%C3%A1ctica-17-11-2021)
 * [Test teoría 17/11/2021](https://github.com/Elenadr/Asa-II/wiki/Examen-Teor%C3%ADa-17-11-2021)
