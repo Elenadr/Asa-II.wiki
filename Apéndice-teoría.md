@@ -2,7 +2,7 @@
 
 Ejercicios para practicar y asimilar los conceptos más importantes
 
-# Ejercicio 1
+#### Ejercicio 1
 Se tiene un procesador NanoRisc-V implentado con los siguientes componentes:
 
 |Componente	|Retardo (ps)|
