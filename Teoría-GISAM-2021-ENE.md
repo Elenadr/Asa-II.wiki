@@ -1,8 +1,8 @@
 ## Pregunta 1 (2.5 puntos): Rendimiento
 Se tienen dos implementaciones, 1 y 2, del mismo juego de instrucciones. El repertorio tiene cuatro clases de instrucciones: de tipo A, de tipo B, de tipo C y de tipo D. La frecuencia de reloj y el CPI de cada implementación se muestran en la siguiente tabla:
 
-| 	Fr 	|CPI A 	|CPI B 	|CPI C 	|CPI D|
-|--|--|--|--|--|
+| 	|Fr 	|CPI A 	|CPI B 	|CPI C 	|CPI D|
+|--|--|--|--|--|--|
 1 	|4 GHz 	|1 	|1 	|3 	|3
 2 	|2 GHz 	|1 	|2 	|2 	|2
 
